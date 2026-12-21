@@ -30,11 +30,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 2rem;
+      gap: 1.5rem;
+      flex-wrap: wrap;
     }
 
     .logo {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -47,14 +48,15 @@
     nav ul {
       list-style: none;
       display: flex;
-      gap: 1.75rem;
+      gap: 1.4rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     nav a, .nav-btn {
       color: #ccc;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       letter-spacing: 0.03em;
       background: none;
       border: none;
@@ -84,11 +86,10 @@
       letter-spacing: 0.05em;
     }
 
-    /* Hero */
     .hero {
       background: #1c1c1c;
       color: #f7f5f2;
-      padding: 5.5rem 2rem 4.5rem;
+      padding: 5rem 2rem 4rem;
       text-align: center;
     }
 
@@ -104,17 +105,17 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
       font-weight: 700;
       line-height: 1.15;
       margin-bottom: 1.25rem;
     }
 
     .hero p {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: #bbb;
       max-width: 520px;
-      margin: 0 auto 2.25rem;
+      margin: 0 auto 2rem;
       font-family: system-ui, sans-serif;
     }
 
@@ -122,7 +123,7 @@
       display: inline-block;
       background: #8b1a1a;
       color: #fff;
-      padding: 0.85rem 2rem;
+      padding: 0.8rem 1.75rem;
       font-family: system-ui, sans-serif;
       font-size: 0.95rem;
       font-weight: 600;
@@ -134,71 +135,73 @@
     }
 
     .btn:hover { background: #a02222; }
+    .btn:disabled { background: #555; cursor: default; }
 
     .btn-outline {
       background: transparent;
       border: 1.5px solid #ccc;
       color: #f7f5f2;
-      margin-left: 0.75rem;
+      margin-left: 0.6rem;
     }
 
     .btn-outline:hover { border-color: #fff; color: #fff; }
 
-    section { padding: 4.5rem 2rem; }
+    .btn-sm {
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    section { padding: 4rem 2rem; }
 
     .container { max-width: 1100px; margin: 0 auto; }
 
     .section-title {
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       margin-bottom: 0.5rem;
     }
 
     .section-sub {
       font-family: system-ui, sans-serif;
       color: #666;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
       max-width: 560px;
     }
 
-    /* Members counter */
+    /* Members */
     .members-section {
       background: #1c1c1c;
       color: #f7f5f2;
       text-align: center;
-      padding: 4rem 2rem;
+      padding: 3.5rem 2rem;
     }
 
-    .members-section .section-title {
-      color: #f7f5f2;
-      margin-bottom: 0.5rem;
-    }
-
+    .members-section .section-title { color: #f7f5f2; }
     .members-section .section-sub {
       color: #999;
       margin-left: auto;
       margin-right: auto;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
 
     .member-count {
-      font-size: clamp(3rem, 10vw, 5rem);
+      font-size: clamp(2.8rem, 9vw, 4.5rem);
       font-weight: 700;
       color: #fff;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, color 0.25s ease;
     }
 
     .member-count.bump {
-      transform: scale(1.06);
+      transform: scale(1.05);
       color: #c44;
     }
 
     .member-label {
       font-family: system-ui, sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: #888;
-      margin-top: 0.5rem;
+      margin-top: 0.4rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -207,18 +210,17 @@
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      gap: 2.5rem;
       align-items: start;
     }
 
     @media (max-width: 768px) {
       .about-grid { grid-template-columns: 1fr; }
-      nav ul { gap: 1rem; }
       .nav-links { display: none; }
     }
 
     .about-text p {
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
       color: #333;
       font-size: 1.05rem;
     }
@@ -226,12 +228,12 @@
     .about-box {
       background: #fff;
       border: 1px solid #e5e0d8;
-      padding: 2rem;
+      padding: 1.75rem;
     }
 
     .about-box h3 {
-      font-size: 1.15rem;
-      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      margin-bottom: 0.9rem;
       color: #8b1a1a;
     }
 
@@ -243,13 +245,13 @@
     }
 
     .about-box li {
-      padding: 0.55rem 0;
+      padding: 0.5rem 0;
       border-bottom: 1px solid #eee;
     }
 
     .about-box li:last-child { border-bottom: none; }
 
-    /* Membership */
+    /* Membership cards */
     .membership {
       background: #fff;
       border-top: 1px solid #e5e0d8;
@@ -259,7 +261,7 @@
     .membership-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
     @media (max-width: 768px) {
@@ -269,24 +271,24 @@
     .card {
       background: #f7f5f2;
       border: 1px solid #e5e0d8;
-      padding: 2rem 1.75rem;
+      padding: 1.75rem 1.5rem;
       text-align: center;
     }
 
-    .card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; }
 
     .card p {
       font-family: system-ui, sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: #555;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     .card .price {
-      font-size: 1.75rem;
+      font-size: 1.6rem;
       font-weight: 700;
       color: #8b1a1a;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     /* Rules */
@@ -294,38 +296,38 @@
 
     .rule {
       display: flex;
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
+      gap: 1.15rem;
+      margin-bottom: 1.35rem;
       align-items: flex-start;
     }
 
     .rule-num {
       font-family: system-ui, sans-serif;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: #8b1a1a;
-      min-width: 2rem;
+      min-width: 1.8rem;
     }
 
-    .rule h4 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .rule h4 { font-size: 1.05rem; margin-bottom: 0.2rem; }
 
     .rule p {
       font-family: system-ui, sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: #555;
     }
 
     /* Schedules */
     .schedule-list {
       display: grid;
-      gap: 1rem;
+      gap: 0.9rem;
       max-width: 700px;
     }
 
     .schedule-item {
       background: #fff;
       border: 1px solid #e5e0d8;
-      padding: 1.25rem 1.5rem;
+      padding: 1.15rem 1.35rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -354,28 +356,108 @@
       font-style: italic;
     }
 
-    /* CTA */
-    .cta {
-      background: #1c1c1c;
-      color: #f7f5f2;
-      text-align: center;
-      padding: 4.5rem 2rem;
-    }
-
-    .cta h2 { font-size: 2rem; margin-bottom: 0.75rem; }
-
-    .cta p {
-      font-family: system-ui, sans-serif;
-      color: #aaa;
-      margin-bottom: 2rem;
-      max-width: 480px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* Admin Panel */
-    .admin-panel {
+    /* Dashboard */
+    .dashboard {
       background: #fff;
+      border-top: 1px solid #e5e0d8;
+      display: none;
+    }
+
+    .dashboard.visible { display: block; }
+
+    .post-composer {
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+      background: #f7f5f2;
+      border: 1px solid #e5e0d8;
+      padding: 1.5rem;
+    }
+
+    .post-composer h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .post-composer textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+      resize: vertical;
+      margin-bottom: 0.75rem;
+    }
+
+    .posts-feed {
+      max-width: 640px;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .post-card {
+      background: #f7f5f2;
+      border: 1px solid #e5e0d8;
+      padding: 1.25rem 1.35rem;
+    }
+
+    .post-card.admin-post {
+      border-left: 4px solid #8b1a1a;
+      background: #fff;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .post-meta .author {
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .post-meta .admin-tag {
+      background: #8b1a1a;
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 0.12rem 0.4rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .post-body {
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+      color: #333;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-actions {
+      margin-top: 0.75rem;
+    }
+
+    .delete-btn {
+      background: none;
+      border: 1px solid #c44;
+      color: #c44;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-family: system-ui, sans-serif;
+    }
+
+    .delete-btn:hover { background: #c44; color: #fff; }
+
+    /* Admin panel */
+    .admin-panel {
+      background: #f7f5f2;
       border-top: 1px solid #e5e0d8;
       display: none;
     }
@@ -385,8 +467,8 @@
     .admin-form {
       max-width: 500px;
       display: grid;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
     }
 
     .form-group label {
@@ -394,36 +476,39 @@
       font-family: system-ui, sans-serif;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
       color: #333;
     }
 
     .form-group input, .form-group textarea {
       width: 100%;
-      padding: 0.7rem 0.9rem;
+      padding: 0.65rem 0.85rem;
       border: 1px solid #ccc;
       font-family: system-ui, sans-serif;
       font-size: 0.95rem;
       background: #fff;
     }
 
-    .form-group textarea { min-height: 80px; resize: vertical; }
+    .form-group textarea { min-height: 70px; resize: vertical; }
 
-    .admin-schedules .schedule-item {
-      align-items: flex-start;
+    /* CTA */
+    .cta {
+      background: #1c1c1c;
+      color: #f7f5f2;
+      text-align: center;
+      padding: 4rem 2rem;
     }
 
-    .delete-btn {
-      background: none;
-      border: 1px solid #c44;
-      color: #c44;
-      padding: 0.3rem 0.7rem;
-      font-size: 0.8rem;
-      cursor: pointer;
+    .cta h2 { font-size: 1.85rem; margin-bottom: 0.7rem; }
+
+    .cta p {
       font-family: system-ui, sans-serif;
+      color: #aaa;
+      margin-bottom: 1.75rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
     }
-
-    .delete-btn:hover { background: #c44; color: #fff; }
 
     /* Modal */
     .modal-overlay {
@@ -448,17 +533,17 @@
     }
 
     .modal h2 {
-      font-size: 1.4rem;
-      margin-bottom: 1.5rem;
+      font-size: 1.35rem;
+      margin-bottom: 1.35rem;
     }
 
-    .modal .form-group { margin-bottom: 1rem; }
+    .modal .form-group { margin-bottom: 0.9rem; }
 
     .modal .error {
       font-family: system-ui, sans-serif;
       color: #c44;
       font-size: 0.9rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
       display: none;
     }
 
@@ -466,7 +551,7 @@
       font-family: system-ui, sans-serif;
       font-size: 0.9rem;
       color: #666;
-      margin-top: 1.25rem;
+      margin-top: 1.15rem;
       text-align: center;
     }
 
@@ -478,8 +563,8 @@
 
     .close-modal {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
+      top: 0.9rem;
+      right: 0.9rem;
       background: none;
       border: none;
       font-size: 1.4rem;
@@ -491,7 +576,7 @@
     footer {
       background: #141414;
       color: #888;
-      padding: 2.5rem 2rem;
+      padding: 2.25rem 2rem;
       text-align: center;
       font-family: system-ui, sans-serif;
       font-size: 0.9rem;
@@ -507,20 +592,20 @@
         <ul>
           <li class="nav-links"><a href="#about">About</a></li>
           <li class="nav-links"><a href="#members">Members</a></li>
-          <li class="nav-links"><a href="#membership">Membership</a></li>
           <li class="nav-links"><a href="#rules">Rules</a></li>
           <li class="nav-links"><a href="#schedules">Schedules</a></li>
+          <li class="nav-links" id="nav-dashboard-link" style="display:none;"><a href="#dashboard">Dashboard</a></li>
           <li id="nav-auth">
-            <button class="nav-btn" onclick="openModal('login')">Log In</button>
-            <span style="color:#555; margin:0 0.4rem;">/</span>
-            <button class="nav-btn" onclick="openModal('signup')">Sign Up</button>
+            <button class="nav-btn" type="button" onclick="openModal('login')">Log In</button>
+            <span style="color:#555; margin:0 0.35rem;">/</span>
+            <button class="nav-btn" type="button" onclick="openModal('signup')">Sign Up</button>
           </li>
           <li id="nav-user" style="display:none;">
             <span class="user-info">
               <strong id="user-email"></strong>
               <span id="admin-badge" class="admin-badge" style="display:none;">Admin</span>
             </span>
-            <button class="nav-btn" style="margin-left:1rem;" onclick="logout()">Log Out</button>
+            <button class="nav-btn" type="button" style="margin-left:0.9rem;" onclick="logout()">Log Out</button>
           </li>
         </ul>
       </nav>
@@ -539,11 +624,10 @@
     </div>
   </section>
 
-  <!-- Current Members -->
   <section class="members-section" id="members">
     <div class="container">
       <h2 class="section-title">Current Members</h2>
-      <p class="section-sub">The official membership count of the I Hate Gia Club.</p>
+      <p class="section-sub">Official membership count — updates across all devices when someone joins.</p>
       <div class="member-count" id="member-count">130,421</div>
       <div class="member-label">Members worldwide</div>
     </div>
@@ -633,13 +717,32 @@
   <section id="schedules">
     <div class="container">
       <h2 class="section-title">Upcoming Schedules</h2>
-      <p class="section-sub">Club meetings and events. Admin members can add new schedules.</p>
+      <p class="section-sub">Club meetings and events. Admins can manage these below when logged in.</p>
       <div class="schedule-list" id="public-schedules">
         <p class="empty-state">No schedules posted yet.</p>
       </div>
     </div>
   </section>
 
+  <!-- Member Dashboard (posts) -->
+  <section class="dashboard" id="dashboard">
+    <div class="container">
+      <h2 class="section-title">Member Dashboard</h2>
+      <p class="section-sub">Post updates for the club. Admin posts appear with a special label.</p>
+
+      <div class="post-composer">
+        <h3>Create a Post</h3>
+        <textarea id="post-content" placeholder="What's on your mind?"></textarea>
+        <button type="button" class="btn btn-sm" onclick="createPost()">Post</button>
+      </div>
+
+      <div class="posts-feed" id="posts-feed">
+        <p class="empty-state">No posts yet. Be the first.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Schedule Panel -->
   <section class="admin-panel" id="admin-panel">
     <div class="container">
       <h2 class="section-title">Admin — Manage Schedules</h2>
@@ -667,8 +770,8 @@
 
   <section class="cta" id="join">
     <h2>Apply for Membership</h2>
-    <p>Create an account to join the Club. Existing members can log in above.</p>
-    <button class="btn" onclick="openModal('signup')">Sign Up</button>
+    <p>Create an account to join the Club and access the member dashboard.</p>
+    <button type="button" class="btn" onclick="openModal('signup')">Sign Up</button>
   </section>
 
   <footer>
@@ -679,17 +782,17 @@
   <!-- Login Modal -->
   <div class="modal-overlay" id="login-modal">
     <div class="modal">
-      <button class="close-modal" onclick="closeModals()">&times;</button>
+      <button type="button" class="close-modal" onclick="closeModals()">&times;</button>
       <h2>Log In</h2>
       <div class="error" id="login-error"></div>
       <form onsubmit="handleLogin(event)">
         <div class="form-group">
           <label for="login-email">Email</label>
-          <input type="email" id="login-email" required>
+          <input type="email" id="login-email" required autocomplete="username">
         </div>
         <div class="form-group">
           <label for="login-password">Password</label>
-          <input type="password" id="login-password" required>
+          <input type="password" id="login-password" required autocomplete="current-password">
         </div>
         <button type="submit" class="btn" style="width:100%;">Log In</button>
       </form>
@@ -700,17 +803,17 @@
   <!-- Signup Modal -->
   <div class="modal-overlay" id="signup-modal">
     <div class="modal">
-      <button class="close-modal" onclick="closeModals()">&times;</button>
+      <button type="button" class="close-modal" onclick="closeModals()">&times;</button>
       <h2>Sign Up</h2>
       <div class="error" id="signup-error"></div>
       <form onsubmit="handleSignup(event)">
         <div class="form-group">
           <label for="signup-email">Email</label>
-          <input type="email" id="signup-email" required>
+          <input type="email" id="signup-email" required autocomplete="username">
         </div>
         <div class="form-group">
           <label for="signup-password">Password</label>
-          <input type="password" id="signup-password" required minlength="6">
+          <input type="password" id="signup-password" required minlength="6" autocomplete="new-password">
         </div>
         <button type="submit" class="btn" style="width:100%;">Create Account</button>
       </form>
@@ -721,102 +824,141 @@
   <script>
     const ADMIN_EMAIL = 'jiho77777@jiho.com';
     const ADMIN_PASS = 'ihategia';
-    const BASE_MEMBER_COUNT = 130421;
+    const BASE_MEMBERS = 130421;
+    const COUNTER_KEY = 'ihategiaclub-members-v1';
+    const COUNTER_API = 'https://countapi.mileshilliard.com/api/v1';
 
+    // ---- Storage ----
     function getUsers() {
-      return JSON.parse(localStorage.getItem('ihgc_users') || '{}');
+      try { return JSON.parse(localStorage.getItem('ihgc_users') || '{}'); }
+      catch { return {}; }
     }
-
     function saveUsers(users) {
       localStorage.setItem('ihgc_users', JSON.stringify(users));
     }
-
     function getSchedules() {
-      return JSON.parse(localStorage.getItem('ihgc_schedules') || '[]');
+      try { return JSON.parse(localStorage.getItem('ihgc_schedules') || '[]'); }
+      catch { return []; }
     }
-
     function saveSchedules(list) {
       localStorage.setItem('ihgc_schedules', JSON.stringify(list));
     }
-
-    function getCurrentUser() {
-      return JSON.parse(localStorage.getItem('ihgc_current') || 'null');
+    function getPosts() {
+      try { return JSON.parse(localStorage.getItem('ihgc_posts') || '[]'); }
+      catch { return []; }
     }
-
+    function savePosts(list) {
+      localStorage.setItem('ihgc_posts', JSON.stringify(list));
+    }
+    function getCurrentUser() {
+      try { return JSON.parse(localStorage.getItem('ihgc_current') || 'null'); }
+      catch { return null; }
+    }
     function setCurrentUser(user) {
       if (user) localStorage.setItem('ihgc_current', JSON.stringify(user));
       else localStorage.removeItem('ihgc_current');
     }
 
-    function getExtraMembers() {
-      return parseInt(localStorage.getItem('ihgc_extra_members') || '0', 10);
+    // Always keep admin account in the user store
+    function ensureAdmin() {
+      const users = getUsers();
+      users[ADMIN_EMAIL] = {
+        email: ADMIN_EMAIL,
+        password: ADMIN_PASS,
+        isAdmin: true
+      };
+      saveUsers(users);
+    }
+    ensureAdmin();
+
+    // ---- Global member counter (works across devices) ----
+    async function fetchMemberCount() {
+      try {
+        const res = await fetch(COUNTER_API + '/get/' + COUNTER_KEY);
+        if (res.ok) {
+          const data = await res.json();
+          const extra = parseInt(data.value, 10) || 0;
+          return BASE_MEMBERS + extra;
+        }
+        // Key not found yet — treat as 0 extra
+        if (res.status === 404) return BASE_MEMBERS;
+      } catch (e) {
+        console.warn('Counter fetch failed', e);
+      }
+      return BASE_MEMBERS;
     }
 
-    function setExtraMembers(n) {
-      localStorage.setItem('ihgc_extra_members', String(n));
-    }
-
-    function getMemberCount() {
-      return BASE_MEMBER_COUNT + getExtraMembers();
+    async function hitMemberCount() {
+      try {
+        const res = await fetch(COUNTER_API + '/hit/' + COUNTER_KEY);
+        if (res.ok) {
+          const data = await res.json();
+          const extra = parseInt(data.value, 10) || 0;
+          return BASE_MEMBERS + extra;
+        }
+      } catch (e) {
+        console.warn('Counter hit failed', e);
+      }
+      return null;
     }
 
     function formatNumber(n) {
       return n.toLocaleString('en-US');
     }
 
-    function renderMemberCount(animate) {
+    async function renderMemberCount(animate) {
       const el = document.getElementById('member-count');
-      el.textContent = formatNumber(getMemberCount());
+      const total = await fetchMemberCount();
+      el.textContent = formatNumber(total);
       if (animate) {
         el.classList.add('bump');
-        setTimeout(() => el.classList.remove('bump'), 300);
+        setTimeout(() => el.classList.remove('bump'), 350);
       }
     }
 
-    function incrementMemberCount() {
-      setExtraMembers(getExtraMembers() + 1);
-      renderMemberCount(true);
-    }
-
-    // Seed admin
-    (function seedAdmin() {
-      const users = getUsers();
-      users[ADMIN_EMAIL] = { email: ADMIN_EMAIL, password: ADMIN_PASS, isAdmin: true };
-      saveUsers(users);
-    })();
-
+    // ---- Auth UI ----
     function updateAuthUI() {
       const user = getCurrentUser();
       const navAuth = document.getElementById('nav-auth');
       const navUser = document.getElementById('nav-user');
+      const navDash = document.getElementById('nav-dashboard-link');
+      const dashboard = document.getElementById('dashboard');
       const adminPanel = document.getElementById('admin-panel');
 
-      if (user) {
+      if (user && user.email) {
         navAuth.style.display = 'none';
         navUser.style.display = 'list-item';
+        navDash.style.display = 'list-item';
         document.getElementById('user-email').textContent = user.email;
+
         const badge = document.getElementById('admin-badge');
-        if (user.isAdmin) {
-          badge.style.display = 'inline';
-          adminPanel.classList.add('visible');
-        } else {
-          badge.style.display = 'none';
-          adminPanel.classList.remove('visible');
-        }
+        const isAdmin = !!user.isAdmin;
+        badge.style.display = isAdmin ? 'inline' : 'none';
+        adminPanel.classList.toggle('visible', isAdmin);
+        dashboard.classList.add('visible');
       } else {
         navAuth.style.display = 'list-item';
         navUser.style.display = 'none';
+        navDash.style.display = 'none';
         adminPanel.classList.remove('visible');
+        dashboard.classList.remove('visible');
       }
 
       renderSchedules();
-      renderMemberCount(false);
+      renderPosts();
     }
 
     function openModal(type) {
       closeModals();
-      document.getElementById(type + '-modal').classList.add('open');
-      document.getElementById(type + '-error').style.display = 'none';
+      const modal = document.getElementById(type + '-modal');
+      if (modal) {
+        modal.classList.add('open');
+        const err = document.getElementById(type + '-error');
+        if (err) {
+          err.style.display = 'none';
+          err.textContent = '';
+        }
+      }
     }
 
     function closeModals() {
@@ -830,6 +972,8 @@
 
     function handleLogin(e) {
       e.preventDefault();
+      ensureAdmin();
+
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
       const errorEl = document.getElementById('login-error');
@@ -843,13 +987,23 @@
         return;
       }
 
-      setCurrentUser({ email: user.email, isAdmin: !!user.isAdmin });
+      setCurrentUser({
+        email: user.email,
+        isAdmin: !!user.isAdmin
+      });
+
       closeModals();
       updateAuthUI();
+
+      // Scroll to dashboard so login feels successful
+      const dash = document.getElementById('dashboard');
+      if (dash) dash.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function handleSignup(e) {
+    async function handleSignup(e) {
       e.preventDefault();
+      ensureAdmin();
+
       const email = document.getElementById('signup-email').value.trim().toLowerCase();
       const password = document.getElementById('signup-password').value;
       const errorEl = document.getElementById('signup-error');
@@ -857,7 +1011,7 @@
       const users = getUsers();
 
       if (users[email]) {
-        errorEl.textContent = 'An account with this email already exists.';
+        errorEl.textContent = 'An account with this email already exists. Try logging in.';
         errorEl.style.display = 'block';
         return;
       }
@@ -866,22 +1020,110 @@
       saveUsers(users);
       setCurrentUser({ email, isAdmin: false });
 
-      // New member joined — bump the counter
-      incrementMemberCount();
+      // Global member count +1 (visible on every device)
+      const newTotal = await hitMemberCount();
+      if (newTotal !== null) {
+        const el = document.getElementById('member-count');
+        el.textContent = formatNumber(newTotal);
+        el.classList.add('bump');
+        setTimeout(() => el.classList.remove('bump'), 350);
+      } else {
+        renderMemberCount(true);
+      }
 
       closeModals();
       updateAuthUI();
+
+      const dash = document.getElementById('dashboard');
+      if (dash) dash.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function logout() {
       setCurrentUser(null);
       updateAuthUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // ---- Posts ----
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function createPost() {
+      const user = getCurrentUser();
+      if (!user) {
+        openModal('login');
+        return;
+      }
+
+      const content = document.getElementById('post-content').value.trim();
+      if (!content) return;
+
+      const posts = getPosts();
+      posts.unshift({
+        id: Date.now().toString() + Math.random().toString(36).slice(2, 7),
+        author: user.email,
+        isAdmin: !!user.isAdmin,
+        content: content,
+        createdAt: new Date().toISOString()
+      });
+      savePosts(posts);
+
+      document.getElementById('post-content').value = '';
+      renderPosts();
+    }
+
+    function deletePost(id) {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      let posts = getPosts();
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+
+      // Author or admin can delete
+      if (post.author !== user.email && !user.isAdmin) return;
+
+      posts = posts.filter(p => p.id !== id);
+      savePosts(posts);
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const feed = document.getElementById('posts-feed');
+      const posts = getPosts();
+      const user = getCurrentUser();
+
+      if (posts.length === 0) {
+        feed.innerHTML = '<p class="empty-state">No posts yet. Be the first.</p>';
+        return;
+      }
+
+      feed.innerHTML = posts.map(p => {
+        const canDelete = user && (user.email === p.author || user.isAdmin);
+        const time = new Date(p.createdAt).toLocaleString(undefined, {
+          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+        return `
+          <div class="post-card ${p.isAdmin ? 'admin-post' : ''}">
+            <div class="post-meta">
+              <span class="author">${escapeHtml(p.author)}</span>
+              ${p.isAdmin ? '<span class="admin-tag">Admin</span>' : ''}
+              <span>· ${time}</span>
+            </div>
+            <div class="post-body">${escapeHtml(p.content)}</div>
+            ${canDelete ? `<div class="post-actions"><button type="button" class="delete-btn" onclick="deletePost('${p.id}')">Delete</button></div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---- Schedules ----
     function formatDate(iso) {
       try {
-        const d = new Date(iso);
-        return d.toLocaleString(undefined, {
+        return new Date(iso).toLocaleString(undefined, {
           weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
           hour: '2-digit', minute: '2-digit'
         });
@@ -919,18 +1161,12 @@
             <div>
               <h4>${escapeHtml(s.title)}</h4>
               <p>${escapeHtml(s.desc || '')}</p>
-              <p class="schedule-date" style="margin-top:0.4rem;">${formatDate(s.date)}</p>
+              <p class="schedule-date" style="margin-top:0.35rem;">${formatDate(s.date)}</p>
             </div>
-            <button class="delete-btn" onclick="deleteSchedule('${s.id}')">Delete</button>
+            <button type="button" class="delete-btn" onclick="deleteSchedule('${s.id}')">Delete</button>
           </div>
         `).join('');
       }
-    }
-
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
     }
 
     function addSchedule(e) {
@@ -954,13 +1190,16 @@
       renderSchedules();
     }
 
+    // Modal overlay click to close
     document.querySelectorAll('.modal-overlay').forEach(el => {
       el.addEventListener('click', (e) => {
         if (e.target === el) closeModals();
       });
     });
 
+    // Init
     updateAuthUI();
+    renderMemberCount(false);
   </script>
 </body>
 </html>

@@ -1,23 +1,29 @@
 # I Hate Gia Club
 
-Official website of the **I Hate Gia Club** — a private social club.
+Official website of the **I Hate Gia Club**.
+
+## Features
+
+- Club-style landing page (About, Membership, Rules, Schedules)
+- Client-side **Sign Up / Log In** system (stored in browser localStorage)
+- **Admin account** that can create and delete schedules
+
+### Admin credentials
+
+- **Email:** `jiho77777@jiho.com`
+- **Password:** `ihategia`
 
 ## Live Site
 
-Enable GitHub Pages to view the site:
+Enable GitHub Pages:
 
-1. Go to **Settings → Pages**
+1. **Settings → Pages**
 2. Source: **Deploy from a branch**
 3. Branch: `main` / folder: `/ (root)`
 4. Save
 
-Site URL will be:  
-**https://jiho77777.github.io/i-hate-gia-club/**
+URL: **https://jiho77777.github.io/i-hate-gia-club/**
 
-## Design Notes
+## Notes
 
-Clean, traditional club aesthetic:
-- Serif headings, restrained color palette
-- Dark header and footer, light content areas
-- Structured sections: About, Membership, Rules, Join
-- No neon or glowing effects
+This is a static site. Login and schedules are stored only in the visitor’s browser (localStorage). They are not shared across devices or users.

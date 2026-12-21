@@ -5,11 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>I Hate Gia Club</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: Georgia, 'Times New Roman', serif;
@@ -18,7 +14,6 @@
       line-height: 1.6;
     }
 
-    /* Header / Nav */
     header {
       background: #1c1c1c;
       color: #f7f5f2;
@@ -39,7 +34,6 @@
     }
 
     .logo {
-      font-family: Georgia, serif;
       font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -48,26 +42,46 @@
       text-decoration: none;
     }
 
-    .logo span {
-      color: #c44;
-    }
+    .logo span { color: #c44; }
 
     nav ul {
       list-style: none;
       display: flex;
-      gap: 2rem;
+      gap: 1.75rem;
+      align-items: center;
     }
 
-    nav a {
+    nav a, .nav-btn {
       color: #ccc;
       text-decoration: none;
       font-size: 0.95rem;
       letter-spacing: 0.03em;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: system-ui, sans-serif;
       transition: color 0.2s;
     }
 
-    nav a:hover {
+    nav a:hover, .nav-btn:hover { color: #fff; }
+
+    .user-info {
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+
+    .user-info strong { color: #fff; }
+
+    .admin-badge {
+      background: #8b1a1a;
       color: #fff;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      margin-left: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
     /* Hero */
@@ -78,10 +92,7 @@
       text-align: center;
     }
 
-    .hero-inner {
-      max-width: 700px;
-      margin: 0 auto;
-    }
+    .hero-inner { max-width: 700px; margin: 0 auto; }
 
     .hero .eyebrow {
       font-family: system-ui, sans-serif;
@@ -97,7 +108,6 @@
       font-weight: 700;
       line-height: 1.15;
       margin-bottom: 1.25rem;
-      letter-spacing: -0.01em;
     }
 
     .hero p {
@@ -123,9 +133,7 @@
       transition: background 0.2s;
     }
 
-    .btn:hover {
-      background: #a02222;
-    }
+    .btn:hover { background: #a02222; }
 
     .btn-outline {
       background: transparent;
@@ -134,25 +142,26 @@
       margin-left: 0.75rem;
     }
 
-    .btn-outline:hover {
-      border-color: #fff;
-      color: #fff;
+    .btn-outline:hover { border-color: #fff; color: #fff; }
+
+    .btn-sm {
+      padding: 0.5rem 1.1rem;
+      font-size: 0.85rem;
     }
 
-    /* Sections */
-    section {
-      padding: 4.5rem 2rem;
+    .btn-secondary {
+      background: #333;
     }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+    .btn-secondary:hover { background: #444; }
+
+    section { padding: 4.5rem 2rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
 
     .section-title {
       font-size: 1.85rem;
       margin-bottom: 0.5rem;
-      color: #1a1a1a;
     }
 
     .section-sub {
@@ -171,12 +180,9 @@
     }
 
     @media (max-width: 768px) {
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-      nav ul {
-        display: none;
-      }
+      .about-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 1rem; }
+      .nav-links { display: none; }
     }
 
     .about-text p {
@@ -209,9 +215,7 @@
       border-bottom: 1px solid #eee;
     }
 
-    .about-box li:last-child {
-      border-bottom: none;
-    }
+    .about-box li:last-child { border-bottom: none; }
 
     /* Membership */
     .membership {
@@ -227,9 +231,7 @@
     }
 
     @media (max-width: 768px) {
-      .membership-grid {
-        grid-template-columns: 1fr;
-      }
+      .membership-grid { grid-template-columns: 1fr; }
     }
 
     .card {
@@ -239,10 +241,7 @@
       text-align: center;
     }
 
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.75rem;
-    }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
 
     .card p {
       font-family: system-ui, sans-serif;
@@ -259,9 +258,7 @@
     }
 
     /* Rules */
-    .rules-list {
-      max-width: 700px;
-    }
+    .rules-list { max-width: 700px; }
 
     .rule {
       display: flex;
@@ -278,10 +275,7 @@
       min-width: 2rem;
     }
 
-    .rule h4 {
-      font-size: 1.05rem;
-      margin-bottom: 0.25rem;
-    }
+    .rule h4 { font-size: 1.05rem; margin-bottom: 0.25rem; }
 
     .rule p {
       font-family: system-ui, sans-serif;
@@ -289,7 +283,46 @@
       color: #555;
     }
 
-    /* Join CTA */
+    /* Schedules (public view) */
+    .schedule-list {
+      display: grid;
+      gap: 1rem;
+      max-width: 700px;
+    }
+
+    .schedule-item {
+      background: #fff;
+      border: 1px solid #e5e0d8;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .schedule-item h4 { font-size: 1.05rem; }
+
+    .schedule-item p {
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .schedule-date {
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: #8b1a1a;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      font-family: system-ui, sans-serif;
+      color: #888;
+      font-style: italic;
+    }
+
+    /* CTA / Join */
     .cta {
       background: #1c1c1c;
       color: #f7f5f2;
@@ -297,10 +330,7 @@
       padding: 4.5rem 2rem;
     }
 
-    .cta h2 {
-      font-size: 2rem;
-      margin-bottom: 0.75rem;
-    }
+    .cta h2 { font-size: 2rem; margin-bottom: 0.75rem; }
 
     .cta p {
       font-family: system-ui, sans-serif;
@@ -311,15 +341,121 @@
       margin-right: auto;
     }
 
-    #thanks {
+    /* Admin Panel */
+    .admin-panel {
+      background: #fff;
+      border-top: 1px solid #e5e0d8;
       display: none;
-      margin-top: 1.5rem;
-      font-family: system-ui, sans-serif;
-      color: #c44;
-      font-weight: 600;
     }
 
-    /* Footer */
+    .admin-panel.visible { display: block; }
+
+    .admin-form {
+      max-width: 500px;
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: #333;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #ccc;
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .form-group textarea { min-height: 80px; resize: vertical; }
+
+    .admin-schedules .schedule-item {
+      align-items: flex-start;
+    }
+
+    .delete-btn {
+      background: none;
+      border: 1px solid #c44;
+      color: #c44;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: system-ui, sans-serif;
+    }
+
+    .delete-btn:hover { background: #c44; color: #fff; }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .modal h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal .form-group { margin-bottom: 1rem; }
+
+    .modal .error {
+      font-family: system-ui, sans-serif;
+      color: #c44;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .modal .switch {
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 1.25rem;
+      text-align: center;
+    }
+
+    .modal .switch a {
+      color: #8b1a1a;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #888;
+      line-height: 1;
+    }
+
     footer {
       background: #141414;
       color: #888;
@@ -327,15 +463,6 @@
       text-align: center;
       font-family: system-ui, sans-serif;
       font-size: 0.9rem;
-    }
-
-    footer a {
-      color: #bbb;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: #fff;
     }
   </style>
 </head>
@@ -346,10 +473,22 @@
       <a href="#" class="logo">I Hate <span>Gia</span> Club</a>
       <nav>
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#membership">Membership</a></li>
-          <li><a href="#rules">Rules</a></li>
-          <li><a href="#join">Join</a></li>
+          <li class="nav-links"><a href="#about">About</a></li>
+          <li class="nav-links"><a href="#membership">Membership</a></li>
+          <li class="nav-links"><a href="#rules">Rules</a></li>
+          <li class="nav-links"><a href="#schedules">Schedules</a></li>
+          <li id="nav-auth">
+            <button class="nav-btn" onclick="openModal('login')">Log In</button>
+            <span style="color:#555; margin:0 0.4rem;">/</span>
+            <button class="nav-btn" onclick="openModal('signup')">Sign Up</button>
+          </li>
+          <li id="nav-user" style="display:none;">
+            <span class="user-info">
+              <strong id="user-email"></strong>
+              <span id="admin-badge" class="admin-badge" style="display:none;">Admin</span>
+            </span>
+            <button class="nav-btn" style="margin-left:1rem;" onclick="logout()">Log Out</button>
+          </li>
         </ul>
       </nav>
     </div>
@@ -371,7 +510,6 @@
     <div class="container">
       <h2 class="section-title">About the Club</h2>
       <p class="section-sub">Founded as a space for open discussion and mutual recognition among like-minded individuals.</p>
-
       <div class="about-grid">
         <div class="about-text">
           <p>The I Hate Gia Club was formed to provide a structured environment for members who hold a consistent and well-considered view of Gia.</p>
@@ -385,7 +523,7 @@
             <li>Type: Private social club</li>
             <li>Membership: Open application</li>
             <li>Dues: None (voluntary contributions welcome)</li>
-            <li>Meetings: Informal, as announced</li>
+            <li>Meetings: See Schedules</li>
           </ul>
         </div>
       </div>
@@ -396,7 +534,6 @@
     <div class="container">
       <h2 class="section-title">Membership</h2>
       <p class="section-sub">Three simple tiers. All members enjoy the same core privileges.</p>
-
       <div class="membership-grid">
         <div class="card">
           <h3>Standard</h3>
@@ -423,46 +560,73 @@
   <section id="rules">
     <div class="container">
       <h2 class="section-title">Club Rules</h2>
-      <p class="section-sub">A short set of guidelines to keep the Club functioning as intended.</p>
-
+      <p class="section-sub">The three founding principles of the Club.</p>
       <div class="rules-list">
         <div class="rule">
           <div class="rule-num">01</div>
           <div>
-            <h4>Shared Position</h4>
-            <p>Members must hold, and continue to hold, the view that forms the basis of the Club.</p>
+            <h4>HATE GIA PARK</h4>
+            <p>The first and most fundamental rule of the Club.</p>
           </div>
         </div>
         <div class="rule">
           <div class="rule-num">02</div>
           <div>
-            <h4>Civility</h4>
-            <p>Disagreement with outsiders is expected. Discourtesy toward fellow members is not.</p>
+            <h4>HATE GIA EVEN MORE</h4>
+            <p>Members are expected to deepen their commitment over time.</p>
           </div>
         </div>
         <div class="rule">
           <div class="rule-num">03</div>
           <div>
-            <h4>Privacy</h4>
-            <p>Membership lists and internal discussions are private. Do not share them outside the Club.</p>
-          </div>
-        </div>
-        <div class="rule">
-          <div class="rule-num">04</div>
-          <div>
-            <h4>No Advocacy of Harm</h4>
-            <p>The Club exists for expression and association only. Any call for violence or illegal activity results in immediate removal.</p>
+            <h4>HATE GIA EVEN EVEN EVEN MOOOOOORE</h4>
+            <p>There is no upper limit. The Club encourages continuous escalation.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <section id="schedules">
+    <div class="container">
+      <h2 class="section-title">Upcoming Schedules</h2>
+      <p class="section-sub">Club meetings and events. Admin members can add new schedules.</p>
+      <div class="schedule-list" id="public-schedules">
+        <p class="empty-state">No schedules posted yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Panel (only visible when logged in as admin) -->
+  <section class="admin-panel" id="admin-panel">
+    <div class="container">
+      <h2 class="section-title">Admin — Manage Schedules</h2>
+      <p class="section-sub">Create and remove club schedules.</p>
+
+      <form class="admin-form" id="schedule-form" onsubmit="addSchedule(event)">
+        <div class="form-group">
+          <label for="sched-title">Title</label>
+          <input type="text" id="sched-title" required placeholder="e.g. Weekly Meeting">
+        </div>
+        <div class="form-group">
+          <label for="sched-date">Date &amp; Time</label>
+          <input type="datetime-local" id="sched-date" required>
+        </div>
+        <div class="form-group">
+          <label for="sched-desc">Description</label>
+          <textarea id="sched-desc" placeholder="Optional details..."></textarea>
+        </div>
+        <button type="submit" class="btn">Add Schedule</button>
+      </form>
+
+      <div class="admin-schedules" id="admin-schedules"></div>
+    </div>
+  </section>
+
   <section class="cta" id="join">
     <h2>Apply for Membership</h2>
-    <p>Click below to record your interest. There is no formal interview process at this time.</p>
-    <button class="btn" onclick="joinClub()" id="joinBtn">Submit Application</button>
-    <p id="thanks">Thank you. Your application has been recorded. Welcome to the Club.</p>
+    <p>Create an account to join the Club. Existing members can log in above.</p>
+    <button class="btn" onclick="openModal('signup')">Sign Up</button>
   </section>
 
   <footer>
@@ -470,15 +634,266 @@
     <p style="margin-top: 0.5rem; font-size: 0.85rem;">This is a satirical website created for entertainment purposes.</p>
   </footer>
 
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModals()">&times;</button>
+      <h2>Log In</h2>
+      <div class="error" id="login-error"></div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Log In</button>
+      </form>
+      <p class="switch">Don't have an account? <a onclick="switchModal('signup')">Sign Up</a></p>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="modal-overlay" id="signup-modal">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModals()">&times;</button>
+      <h2>Sign Up</h2>
+      <div class="error" id="signup-error"></div>
+      <form onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" required minlength="6">
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Create Account</button>
+      </form>
+      <p class="switch">Already have an account? <a onclick="switchModal('login')">Log In</a></p>
+    </div>
+  </div>
+
   <script>
-    function joinClub() {
-      const btn = document.getElementById('joinBtn');
-      const thanks = document.getElementById('thanks');
-      btn.textContent = 'Application Received';
-      btn.style.background = '#444';
-      btn.disabled = true;
-      thanks.style.display = 'block';
+    // ---- Storage helpers ----
+    const ADMIN_EMAIL = 'jiho77777@jiho.com';
+    const ADMIN_PASS = 'ihategia';
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem('ihgc_users') || '{}');
     }
+
+    function saveUsers(users) {
+      localStorage.setItem('ihgc_users', JSON.stringify(users));
+    }
+
+    function getSchedules() {
+      return JSON.parse(localStorage.getItem('ihgc_schedules') || '[]');
+    }
+
+    function saveSchedules(list) {
+      localStorage.setItem('ihgc_schedules', JSON.stringify(list));
+    }
+
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem('ihgc_current') || 'null');
+    }
+
+    function setCurrentUser(user) {
+      if (user) localStorage.setItem('ihgc_current', JSON.stringify(user));
+      else localStorage.removeItem('ihgc_current');
+    }
+
+    // Ensure admin account always exists
+    (function seedAdmin() {
+      const users = getUsers();
+      users[ADMIN_EMAIL] = { email: ADMIN_EMAIL, password: ADMIN_PASS, isAdmin: true };
+      saveUsers(users);
+    })();
+
+    // ---- Auth UI ----
+    function updateAuthUI() {
+      const user = getCurrentUser();
+      const navAuth = document.getElementById('nav-auth');
+      const navUser = document.getElementById('nav-user');
+      const adminPanel = document.getElementById('admin-panel');
+
+      if (user) {
+        navAuth.style.display = 'none';
+        navUser.style.display = 'list-item';
+        document.getElementById('user-email').textContent = user.email;
+        const badge = document.getElementById('admin-badge');
+        if (user.isAdmin) {
+          badge.style.display = 'inline';
+          adminPanel.classList.add('visible');
+        } else {
+          badge.style.display = 'none';
+          adminPanel.classList.remove('visible');
+        }
+      } else {
+        navAuth.style.display = 'list-item';
+        navUser.style.display = 'none';
+        adminPanel.classList.remove('visible');
+      }
+
+      renderSchedules();
+    }
+
+    function openModal(type) {
+      closeModals();
+      document.getElementById(type + '-modal').classList.add('open');
+      document.getElementById(type + '-error').style.display = 'none';
+    }
+
+    function closeModals() {
+      document.getElementById('login-modal').classList.remove('open');
+      document.getElementById('signup-modal').classList.remove('open');
+    }
+
+    function switchModal(type) {
+      openModal(type);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const errorEl = document.getElementById('login-error');
+
+      const users = getUsers();
+      const user = users[email];
+
+      if (!user || user.password !== password) {
+        errorEl.textContent = 'Invalid email or password.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      setCurrentUser({ email: user.email, isAdmin: !!user.isAdmin });
+      closeModals();
+      updateAuthUI();
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      const password = document.getElementById('signup-password').value;
+      const errorEl = document.getElementById('signup-error');
+
+      const users = getUsers();
+
+      if (users[email]) {
+        errorEl.textContent = 'An account with this email already exists.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      users[email] = { email, password, isAdmin: false };
+      saveUsers(users);
+      setCurrentUser({ email, isAdmin: false });
+      closeModals();
+      updateAuthUI();
+    }
+
+    function logout() {
+      setCurrentUser(null);
+      updateAuthUI();
+    }
+
+    // ---- Schedules ----
+    function formatDate(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleString(undefined, {
+          weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+      } catch {
+        return iso;
+      }
+    }
+
+    function renderSchedules() {
+      const list = getSchedules();
+      const publicEl = document.getElementById('public-schedules');
+      const adminEl = document.getElementById('admin-schedules');
+
+      if (list.length === 0) {
+        publicEl.innerHTML = '<p class="empty-state">No schedules posted yet.</p>';
+        if (adminEl) adminEl.innerHTML = '<p class="empty-state">No schedules yet. Add one above.</p>';
+        return;
+      }
+
+      // Sort by date ascending
+      list.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+      publicEl.innerHTML = list.map(s => `
+        <div class="schedule-item">
+          <div>
+            <h4>${escapeHtml(s.title)}</h4>
+            <p>${escapeHtml(s.desc || '')}</p>
+          </div>
+          <div class="schedule-date">${formatDate(s.date)}</div>
+        </div>
+      `).join('');
+
+      if (adminEl) {
+        adminEl.innerHTML = list.map(s => `
+          <div class="schedule-item">
+            <div>
+              <h4>${escapeHtml(s.title)}</h4>
+              <p>${escapeHtml(s.desc || '')}</p>
+              <p class="schedule-date" style="margin-top:0.4rem;">${formatDate(s.date)}</p>
+            </div>
+            <button class="delete-btn" onclick="deleteSchedule('${s.id}')">Delete</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function addSchedule(e) {
+      e.preventDefault();
+      const title = document.getElementById('sched-title').value.trim();
+      const date = document.getElementById('sched-date').value;
+      const desc = document.getElementById('sched-desc').value.trim();
+
+      const list = getSchedules();
+      list.push({
+        id: Date.now().toString(),
+        title,
+        date,
+        desc
+      });
+      saveSchedules(list);
+
+      document.getElementById('schedule-form').reset();
+      renderSchedules();
+    }
+
+    function deleteSchedule(id) {
+      let list = getSchedules();
+      list = list.filter(s => s.id !== id);
+      saveSchedules(list);
+      renderSchedules();
+    }
+
+    // Close modal on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target === el) closeModals();
+      });
+    });
+
+    // Init
+    updateAuthUI();
   </script>
 </body>
 </html>

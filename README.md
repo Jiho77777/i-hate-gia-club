@@ -1,29 +1,34 @@
-# I Hate Gia Club
+# Minigame Club
 
-Official website of the **I Hate Gia Club**.
+A simple club website where members can **create minigames** and **play** games made by others.
 
 ## Features
 
-- Club-style landing page (About, Membership, Rules, Schedules)
-- Client-side **Sign Up / Log In** system (stored in browser localStorage)
-- **Admin account** that can create and delete schedules
+- **Sign up / Log in** (stored in browser)
+- **Create games** — 4 types:
+  - Clicker (timed clicking)
+  - Reaction test
+  - Quiz (multiple choice)
+  - Memory match
+- **Play** any published game
+- **My Games** — manage your own creations
+- **Member counter** that increases globally on signup
 
-### Admin credentials
+### Admin account
 
-- **Email:** `jiho77777@jiho.com`
-- **Password:** `ihategia`
+- Email: `jiho77777@jiho.com`
+- Password: `ihategia`
 
-## Live Site
+## Live site
 
 Enable GitHub Pages:
 
 1. **Settings → Pages**
 2. Source: **Deploy from a branch**
-3. Branch: `main` / folder: `/ (root)`
-4. Save
+3. Branch: `main` / `/ (root)`
 
 URL: **https://jiho77777.github.io/i-hate-gia-club/**
 
 ## Notes
 
-This is a static site. Login and schedules are stored only in the visitor’s browser (localStorage). They are not shared across devices or users.
+Games and accounts are stored in the browser (localStorage). The member count uses a public counter API so it can go up across different devices.

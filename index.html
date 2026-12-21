@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>I Hate Gia Club</title>
+  <title>Minigame Club</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      font-family: Georgia, 'Times New Roman', serif;
-      background: #f7f5f2;
-      color: #1a1a1a;
-      line-height: 1.6;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f1115;
+      color: #e8eaed;
+      line-height: 1.55;
+      min-height: 100vh;
     }
 
     header {
-      background: #1c1c1c;
-      color: #f7f5f2;
-      padding: 1.25rem 2rem;
+      background: #161a22;
+      border-bottom: 1px solid #2a3040;
+      padding: 0.9rem 1.5rem;
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 3px solid #8b1a1a;
     }
 
     .nav-inner {
@@ -30,492 +30,263 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
     .logo {
-      font-size: 1.25rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #f7f5f2;
+      font-size: 1.15rem;
+      color: #fff;
       text-decoration: none;
+      letter-spacing: -0.02em;
     }
 
-    .logo span { color: #c44; }
+    .logo span { color: #6c9eff; }
 
     nav ul {
       list-style: none;
       display: flex;
-      gap: 1.4rem;
+      gap: 1.1rem;
       align-items: center;
       flex-wrap: wrap;
     }
 
     nav a, .nav-btn {
-      color: #ccc;
+      color: #9aa3b5;
       text-decoration: none;
       font-size: 0.9rem;
-      letter-spacing: 0.03em;
       background: none;
       border: none;
       cursor: pointer;
-      font-family: system-ui, sans-serif;
-      transition: color 0.2s;
+      font-family: inherit;
     }
 
     nav a:hover, .nav-btn:hover { color: #fff; }
 
-    .user-info {
-      font-family: system-ui, sans-serif;
-      font-size: 0.85rem;
-      color: #aaa;
-    }
-
+    .user-info { font-size: 0.85rem; color: #9aa3b5; }
     .user-info strong { color: #fff; }
 
-    .admin-badge {
-      background: #8b1a1a;
+    .badge {
+      background: #3b6fd9;
       color: #fff;
-      font-size: 0.7rem;
-      padding: 0.15rem 0.45rem;
+      font-size: 0.65rem;
+      padding: 0.12rem 0.4rem;
       border-radius: 3px;
-      margin-left: 0.4rem;
+      margin-left: 0.35rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
-    .hero {
-      background: #1c1c1c;
-      color: #f7f5f2;
-      padding: 5rem 2rem 4rem;
-      text-align: center;
-    }
-
-    .hero-inner { max-width: 700px; margin: 0 auto; }
-
-    .hero .eyebrow {
-      font-family: system-ui, sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #999;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 6vw, 3.6rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: #bbb;
-      max-width: 520px;
-      margin: 0 auto 2rem;
-      font-family: system-ui, sans-serif;
-    }
+    .badge.admin { background: #c44; }
 
     .btn {
       display: inline-block;
-      background: #8b1a1a;
+      background: #3b6fd9;
       color: #fff;
-      padding: 0.8rem 1.75rem;
-      font-family: system-ui, sans-serif;
-      font-size: 0.95rem;
+      padding: 0.65rem 1.35rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      text-decoration: none;
       border: none;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background 0.2s;
+      text-decoration: none;
+      font-family: inherit;
+      transition: background 0.15s;
     }
 
-    .btn:hover { background: #a02222; }
-    .btn:disabled { background: #555; cursor: default; }
+    .btn:hover { background: #4d7fe8; }
+    .btn:disabled { opacity: 0.5; cursor: default; }
 
-    .btn-outline {
+    .btn-ghost {
       background: transparent;
-      border: 1.5px solid #ccc;
-      color: #f7f5f2;
-      margin-left: 0.6rem;
+      border: 1px solid #3a4255;
+      color: #c5cad6;
     }
 
-    .btn-outline:hover { border-color: #fff; color: #fff; }
+    .btn-ghost:hover { border-color: #6c9eff; color: #fff; }
 
-    .btn-sm {
-      padding: 0.45rem 1rem;
-      font-size: 0.85rem;
+    .btn-sm { padding: 0.4rem 0.9rem; font-size: 0.82rem; }
+
+    .btn-danger {
+      background: transparent;
+      border: 1px solid #c44;
+      color: #c44;
     }
 
-    section { padding: 4rem 2rem; }
+    .btn-danger:hover { background: #c44; color: #fff; }
+
+    section { padding: 3.5rem 1.5rem; }
 
     .container { max-width: 1100px; margin: 0 auto; }
 
     .section-title {
-      font-size: 1.75rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.02em;
     }
 
     .section-sub {
-      font-family: system-ui, sans-serif;
-      color: #666;
-      margin-bottom: 2rem;
-      max-width: 560px;
+      color: #8b93a7;
+      margin-bottom: 1.75rem;
+      max-width: 520px;
+      font-size: 0.95rem;
     }
 
-    /* Members */
-    .members-section {
-      background: #1c1c1c;
-      color: #f7f5f2;
+    /* Hero */
+    .hero {
+      padding: 4.5rem 1.5rem 3.5rem;
       text-align: center;
-      padding: 3.5rem 2rem;
+      background: radial-gradient(ellipse at top, #1a2235 0%, #0f1115 65%);
     }
 
-    .members-section .section-title { color: #f7f5f2; }
-    .members-section .section-sub {
-      color: #999;
-      margin-left: auto;
-      margin-right: auto;
-      margin-bottom: 1.5rem;
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.85rem;
     }
 
-    .member-count {
-      font-size: clamp(2.8rem, 9vw, 4.5rem);
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      transition: transform 0.25s ease, color 0.25s ease;
-    }
-
-    .member-count.bump {
-      transform: scale(1.05);
-      color: #c44;
-    }
-
-    .member-label {
-      font-family: system-ui, sans-serif;
-      font-size: 0.9rem;
-      color: #888;
-      margin-top: 0.4rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      align-items: start;
-    }
-
-    @media (max-width: 768px) {
-      .about-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
-
-    .about-text p {
-      margin-bottom: 1rem;
-      color: #333;
+    .hero p {
+      color: #9aa3b5;
+      max-width: 480px;
+      margin: 0 auto 1.75rem;
       font-size: 1.05rem;
     }
 
-    .about-box {
-      background: #fff;
-      border: 1px solid #e5e0d8;
-      padding: 1.75rem;
+    .hero-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Stats bar */
+    .stats {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 1.5rem;
+      border-top: 1px solid #2a3040;
+      border-bottom: 1px solid #2a3040;
+      background: #161a22;
     }
 
-    .about-box h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.9rem;
-      color: #8b1a1a;
-    }
+    .stat { text-align: center; }
 
-    .about-box ul {
-      list-style: none;
-      font-family: system-ui, sans-serif;
-      font-size: 0.95rem;
-      color: #444;
-    }
-
-    .about-box li {
-      padding: 0.5rem 0;
-      border-bottom: 1px solid #eee;
-    }
-
-    .about-box li:last-child { border-bottom: none; }
-
-    /* Membership cards */
-    .membership {
-      background: #fff;
-      border-top: 1px solid #e5e0d8;
-      border-bottom: 1px solid #e5e0d8;
-    }
-
-    .membership-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-
-    @media (max-width: 768px) {
-      .membership-grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: #f7f5f2;
-      border: 1px solid #e5e0d8;
-      padding: 1.75rem 1.5rem;
-      text-align: center;
-    }
-
-    .card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; }
-
-    .card p {
-      font-family: system-ui, sans-serif;
-      font-size: 0.9rem;
-      color: #555;
-      margin-bottom: 1.25rem;
-    }
-
-    .card .price {
+    .stat-num {
       font-size: 1.6rem;
       font-weight: 700;
-      color: #8b1a1a;
-      margin-bottom: 1rem;
+      color: #6c9eff;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Rules */
-    .rules-list { max-width: 700px; }
-
-    .rule {
-      display: flex;
-      gap: 1.15rem;
-      margin-bottom: 1.35rem;
-      align-items: flex-start;
+    .stat-label {
+      font-size: 0.8rem;
+      color: #8b93a7;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .rule-num {
-      font-family: system-ui, sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: #8b1a1a;
-      min-width: 1.8rem;
-    }
-
-    .rule h4 { font-size: 1.05rem; margin-bottom: 0.2rem; }
-
-    .rule p {
-      font-family: system-ui, sans-serif;
-      font-size: 0.9rem;
-      color: #555;
-    }
-
-    /* Schedules */
-    .schedule-list {
+    /* Game grid */
+    .game-grid {
       display: grid;
-      gap: 0.9rem;
-      max-width: 700px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
     }
 
-    .schedule-item {
-      background: #fff;
-      border: 1px solid #e5e0d8;
-      padding: 1.15rem 1.35rem;
+    .game-card {
+      background: #161a22;
+      border: 1px solid #2a3040;
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: border-color 0.15s;
+    }
+
+    .game-card:hover { border-color: #3b6fd9; }
+
+    .game-card h3 {
+      font-size: 1.05rem;
+      font-weight: 650;
+    }
+
+    .game-type {
+      font-size: 0.75rem;
+      color: #6c9eff;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .game-card p {
+      font-size: 0.88rem;
+      color: #8b93a7;
+      flex: 1;
+    }
+
+    .game-meta {
+      font-size: 0.78rem;
+      color: #6a7388;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 0.5rem;
     }
 
-    .schedule-item h4 { font-size: 1.05rem; }
+    .game-actions { display: flex; gap: 0.5rem; margin-top: 0.35rem; }
 
-    .schedule-item p {
-      font-family: system-ui, sans-serif;
-      font-size: 0.9rem;
-      color: #666;
-    }
-
-    .schedule-date {
-      font-family: system-ui, sans-serif;
-      font-size: 0.85rem;
-      color: #8b1a1a;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .empty-state {
-      font-family: system-ui, sans-serif;
-      color: #888;
-      font-style: italic;
-    }
-
-    /* Dashboard */
-    .dashboard {
-      background: #fff;
-      border-top: 1px solid #e5e0d8;
-      display: none;
-    }
-
-    .dashboard.visible { display: block; }
-
-    .post-composer {
-      max-width: 640px;
-      margin-bottom: 2.5rem;
-      background: #f7f5f2;
-      border: 1px solid #e5e0d8;
+    /* Create form */
+    .create-panel {
+      background: #161a22;
+      border: 1px solid #2a3040;
+      border-radius: 10px;
       padding: 1.5rem;
-    }
-
-    .post-composer h3 {
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
-    }
-
-    .post-composer textarea {
-      width: 100%;
-      min-height: 100px;
-      padding: 0.75rem;
-      border: 1px solid #ccc;
-      font-family: system-ui, sans-serif;
-      font-size: 0.95rem;
-      resize: vertical;
-      margin-bottom: 0.75rem;
-    }
-
-    .posts-feed {
-      max-width: 640px;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .post-card {
-      background: #f7f5f2;
-      border: 1px solid #e5e0d8;
-      padding: 1.25rem 1.35rem;
-    }
-
-    .post-card.admin-post {
-      border-left: 4px solid #8b1a1a;
-      background: #fff;
-    }
-
-    .post-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 0.6rem;
-      font-family: system-ui, sans-serif;
-      font-size: 0.85rem;
-      color: #666;
-    }
-
-    .post-meta .author {
-      font-weight: 600;
-      color: #1a1a1a;
-    }
-
-    .post-meta .admin-tag {
-      background: #8b1a1a;
-      color: #fff;
-      font-size: 0.65rem;
-      padding: 0.12rem 0.4rem;
-      border-radius: 2px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .post-body {
-      font-family: system-ui, sans-serif;
-      font-size: 0.95rem;
-      color: #333;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .post-actions {
-      margin-top: 0.75rem;
-    }
-
-    .delete-btn {
-      background: none;
-      border: 1px solid #c44;
-      color: #c44;
-      padding: 0.25rem 0.65rem;
-      font-size: 0.75rem;
-      cursor: pointer;
-      font-family: system-ui, sans-serif;
-    }
-
-    .delete-btn:hover { background: #c44; color: #fff; }
-
-    /* Admin panel */
-    .admin-panel {
-      background: #f7f5f2;
-      border-top: 1px solid #e5e0d8;
+      max-width: 560px;
       display: none;
     }
 
-    .admin-panel.visible { display: block; }
+    .create-panel.visible { display: block; }
 
-    .admin-form {
-      max-width: 500px;
-      display: grid;
-      gap: 0.9rem;
-      margin-bottom: 2rem;
-    }
+    .form-group { margin-bottom: 1rem; }
 
     .form-group label {
       display: block;
-      font-family: system-ui, sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
+      color: #c5cad6;
       margin-bottom: 0.3rem;
-      color: #333;
     }
 
-    .form-group input, .form-group textarea {
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
       width: 100%;
-      padding: 0.65rem 0.85rem;
-      border: 1px solid #ccc;
-      font-family: system-ui, sans-serif;
-      font-size: 0.95rem;
-      background: #fff;
+      padding: 0.6rem 0.75rem;
+      background: #0f1115;
+      border: 1px solid #2a3040;
+      border-radius: 6px;
+      color: #e8eaed;
+      font-family: inherit;
+      font-size: 0.92rem;
     }
 
     .form-group textarea { min-height: 70px; resize: vertical; }
 
-    /* CTA */
-    .cta {
-      background: #1c1c1c;
-      color: #f7f5f2;
-      text-align: center;
-      padding: 4rem 2rem;
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #3b6fd9;
     }
 
-    .cta h2 { font-size: 1.85rem; margin-bottom: 0.7rem; }
+    .hidden { display: none !important; }
 
-    .cta p {
-      font-family: system-ui, sans-serif;
-      color: #aaa;
-      margin-bottom: 1.75rem;
-      max-width: 480px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* Modal */
+    /* Play modal / game area */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.55);
+      background: rgba(0,0,0,0.7);
       z-index: 200;
       align-items: center;
       justify-content: center;
@@ -525,261 +296,349 @@
     .modal-overlay.open { display: flex; }
 
     .modal {
-      background: #fff;
+      background: #161a22;
+      border: 1px solid #2a3040;
+      border-radius: 12px;
       width: 100%;
-      max-width: 400px;
-      padding: 2rem;
+      max-width: 440px;
+      padding: 1.75rem;
       position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
     }
+
+    .modal.wide { max-width: 520px; }
 
     .modal h2 {
-      font-size: 1.35rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .modal .form-group { margin-bottom: 0.9rem; }
-
-    .modal .error {
-      font-family: system-ui, sans-serif;
-      color: #c44;
-      font-size: 0.9rem;
-      margin-bottom: 0.9rem;
-      display: none;
-    }
-
-    .modal .switch {
-      font-family: system-ui, sans-serif;
-      font-size: 0.9rem;
-      color: #666;
-      margin-top: 1.15rem;
-      text-align: center;
-    }
-
-    .modal .switch a {
-      color: #8b1a1a;
-      cursor: pointer;
-      text-decoration: underline;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .close-modal {
       position: absolute;
-      top: 0.9rem;
-      right: 0.9rem;
+      top: 0.85rem;
+      right: 0.95rem;
       background: none;
       border: none;
+      color: #8b93a7;
       font-size: 1.4rem;
       cursor: pointer;
-      color: #888;
       line-height: 1;
     }
 
-    footer {
-      background: #141414;
-      color: #888;
-      padding: 2.25rem 2rem;
-      text-align: center;
-      font-family: system-ui, sans-serif;
-      font-size: 0.9rem;
+    .close-modal:hover { color: #fff; }
+
+    .error {
+      color: #f66;
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+      display: none;
     }
+
+    .switch {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: #8b93a7;
+    }
+
+    .switch a {
+      color: #6c9eff;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Game play UI */
+    .play-area {
+      text-align: center;
+      padding: 0.5rem 0;
+    }
+
+    .play-score {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #6c9eff;
+      margin: 0.5rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .play-msg {
+      color: #9aa3b5;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .click-target {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #3b6fd9;
+      margin: 1.25rem auto;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      user-select: none;
+      transition: transform 0.08s, background 0.15s;
+    }
+
+    .click-target:active { transform: scale(0.92); }
+
+    .click-target.ready { background: #2ecc71; }
+    .click-target.wait { background: #c44; cursor: not-allowed; }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+      background: #0f1115;
+      border: 1px solid #2a3040;
+      border-radius: 6px;
+      color: #e8eaed;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .quiz-option:hover { border-color: #3b6fd9; }
+
+    .quiz-option.correct { border-color: #2ecc71; background: #1a2e22; }
+    .quiz-option.wrong { border-color: #c44; background: #2a1515; }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      max-width: 280px;
+      margin: 1rem auto;
+    }
+
+    .memory-card {
+      aspect-ratio: 1;
+      background: #2a3040;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .memory-card.flipped, .memory-card.matched {
+      background: #3b6fd9;
+    }
+
+    .memory-card.matched { background: #2ecc71; cursor: default; }
+
+    .empty-state {
+      color: #6a7388;
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: #5a6275;
+      font-size: 0.85rem;
+      border-top: 1px solid #2a3040;
+    }
+
+    .logged-only { display: none; }
+    .logged-only.visible { display: block; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="nav-inner">
-      <a href="#" class="logo">I Hate <span>Gia</span> Club</a>
+      <a href="#" class="logo" onclick="showView('home'); return false;">Mini<span>game</span> Club</a>
       <nav>
         <ul>
-          <li class="nav-links"><a href="#about">About</a></li>
-          <li class="nav-links"><a href="#members">Members</a></li>
-          <li class="nav-links"><a href="#rules">Rules</a></li>
-          <li class="nav-links"><a href="#schedules">Schedules</a></li>
-          <li class="nav-links" id="nav-dashboard-link" style="display:none;"><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#" onclick="showView('home'); return false;">Home</a></li>
+          <li><a href="#" onclick="showView('browse'); return false;">Play</a></li>
+          <li class="logged-only" id="nav-create"><a href="#" onclick="showView('create'); return false;">Create</a></li>
+          <li class="logged-only" id="nav-my"><a href="#" onclick="showView('my'); return false;">My Games</a></li>
           <li id="nav-auth">
             <button class="nav-btn" type="button" onclick="openModal('login')">Log In</button>
-            <span style="color:#555; margin:0 0.35rem;">/</span>
+            <span style="color:#3a4255; margin:0 0.3rem;">/</span>
             <button class="nav-btn" type="button" onclick="openModal('signup')">Sign Up</button>
           </li>
           <li id="nav-user" style="display:none;">
             <span class="user-info">
               <strong id="user-email"></strong>
-              <span id="admin-badge" class="admin-badge" style="display:none;">Admin</span>
+              <span id="admin-badge" class="badge admin" style="display:none;">Admin</span>
             </span>
-            <button class="nav-btn" type="button" style="margin-left:0.9rem;" onclick="logout()">Log Out</button>
+            <button class="nav-btn" type="button" style="margin-left:0.7rem;" onclick="logout()">Log Out</button>
           </li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow">Established 2026</p>
-      <h1>I Hate Gia Club</h1>
-      <p>A private association for those who share a clear and unwavering position regarding Gia.</p>
-      <div>
-        <a href="#join" class="btn">Apply for Membership</a>
-        <a href="#about" class="btn btn-outline">Learn More</a>
+  <!-- HOME -->
+  <div id="view-home">
+    <section class="hero">
+      <h1>Minigame Club</h1>
+      <p>Make simple minigames. Play what others built. No installs — just click and go.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn" onclick="showView('browse')">Browse Games</button>
+        <button type="button" class="btn btn-ghost" onclick="requireAuth(() => showView('create'))">Create a Game</button>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num" id="stat-members">130,421</div>
+        <div class="stat-label">Members</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-games">0</div>
+        <div class="stat-label">Games</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-plays">0</div>
+        <div class="stat-label">Plays</div>
       </div>
     </div>
-  </section>
 
-  <section class="members-section" id="members">
-    <div class="container">
-      <h2 class="section-title">Current Members</h2>
-      <p class="section-sub">Official membership count — updates across all devices when someone joins.</p>
-      <div class="member-count" id="member-count">130,421</div>
-      <div class="member-label">Members worldwide</div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="container">
-      <h2 class="section-title">About the Club</h2>
-      <p class="section-sub">Founded as a space for open discussion and mutual recognition among like-minded individuals.</p>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>The I Hate Gia Club was formed to provide a structured environment for members who hold a consistent and well-considered view of Gia.</p>
-          <p>We are not a protest group. We are a private club focused on fellowship, shared principles, and the quiet satisfaction of knowing one is not alone in one’s convictions.</p>
-          <p>Membership is open to adults who agree with the Club’s purpose and agree to abide by its rules.</p>
-        </div>
-        <div class="about-box">
-          <h3>At a Glance</h3>
-          <ul>
-            <li>Founded: 2026</li>
-            <li>Type: Private social club</li>
-            <li>Membership: Open application</li>
-            <li>Dues: None (voluntary contributions welcome)</li>
-            <li>Meetings: See Schedules</li>
-          </ul>
+    <section>
+      <div class="container">
+        <h2 class="section-title">Featured Games</h2>
+        <p class="section-sub">Recently created minigames from the club.</p>
+        <div class="game-grid" id="featured-games">
+          <p class="empty-state">No games yet. Be the first to create one!</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="membership" id="membership">
-    <div class="container">
-      <h2 class="section-title">Membership</h2>
-      <p class="section-sub">Three simple tiers. All members enjoy the same core privileges.</p>
-      <div class="membership-grid">
-        <div class="card">
-          <h3>Standard</h3>
-          <div class="price">Free</div>
-          <p>Full membership with access to all club communications and events.</p>
-          <a href="#join" class="btn">Join</a>
-        </div>
-        <div class="card">
-          <h3>Supporting</h3>
-          <div class="price">$5 / yr</div>
-          <p>Helps cover basic costs. Includes a digital membership card.</p>
-          <a href="#join" class="btn">Join</a>
-        </div>
-        <div class="card">
-          <h3>Patron</h3>
-          <div class="price">$25 / yr</div>
-          <p>For those who wish to further the Club’s quiet mission.</p>
-          <a href="#join" class="btn">Join</a>
+  <!-- BROWSE / PLAY -->
+  <div id="view-browse" class="hidden">
+    <section>
+      <div class="container">
+        <h2 class="section-title">All Games</h2>
+        <p class="section-sub">Pick a minigame and play instantly.</p>
+        <div class="game-grid" id="all-games">
+          <p class="empty-state">No games yet.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section id="rules">
-    <div class="container">
-      <h2 class="section-title">Club Rules</h2>
-      <p class="section-sub">The three founding principles of the Club.</p>
-      <div class="rules-list">
-        <div class="rule">
-          <div class="rule-num">01</div>
-          <div>
-            <h4>HATE GIA PARK</h4>
-            <p>The first and most fundamental rule of the Club.</p>
-          </div>
-        </div>
-        <div class="rule">
-          <div class="rule-num">02</div>
-          <div>
-            <h4>HATE GIA EVEN MORE</h4>
-            <p>Members are expected to deepen their commitment over time.</p>
-          </div>
-        </div>
-        <div class="rule">
-          <div class="rule-num">03</div>
-          <div>
-            <h4>HATE GIA EVEN EVEN EVEN MOOOOOORE</h4>
-            <p>There is no upper limit. The Club encourages continuous escalation.</p>
-          </div>
+  <!-- CREATE -->
+  <div id="view-create" class="hidden">
+    <section>
+      <div class="container">
+        <h2 class="section-title">Create a Minigame</h2>
+        <p class="section-sub">Choose a type, set the options, and publish it for the club.</p>
+
+        <div class="create-panel visible">
+          <form onsubmit="publishGame(event)">
+            <div class="form-group">
+              <label for="g-title">Title</label>
+              <input type="text" id="g-title" required maxlength="60" placeholder="My Awesome Game">
+            </div>
+            <div class="form-group">
+              <label for="g-desc">Description</label>
+              <textarea id="g-desc" maxlength="200" placeholder="What is this game about?"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="g-type">Game Type</label>
+              <select id="g-type" onchange="onTypeChange()">
+                <option value="clicker">Clicker — click as fast as you can</option>
+                <option value="reaction">Reaction — wait for green, then click</option>
+                <option value="quiz">Quiz — multiple choice questions</option>
+                <option value="memory">Memory — match the pairs</option>
+              </select>
+            </div>
+
+            <!-- Clicker options -->
+            <div id="opts-clicker">
+              <div class="form-group">
+                <label for="c-seconds">Time limit (seconds)</label>
+                <input type="number" id="c-seconds" min="5" max="60" value="10">
+              </div>
+              <div class="form-group">
+                <label for="c-label">Button label</label>
+                <input type="text" id="c-label" value="CLICK!" maxlength="12">
+              </div>
+            </div>
+
+            <!-- Reaction options -->
+            <div id="opts-reaction" class="hidden">
+              <div class="form-group">
+                <label>No extra settings — standard reaction test.</label>
+              </div>
+            </div>
+
+            <!-- Quiz options -->
+            <div id="opts-quiz" class="hidden">
+              <div class="form-group">
+                <label for="q-question">Question</label>
+                <input type="text" id="q-question" placeholder="What is 2 + 2?">
+              </div>
+              <div class="form-group">
+                <label for="q-a">Option A</label>
+                <input type="text" id="q-a" placeholder="3">
+              </div>
+              <div class="form-group">
+                <label for="q-b">Option B</label>
+                <input type="text" id="q-b" placeholder="4">
+              </div>
+              <div class="form-group">
+                <label for="q-c">Option C</label>
+                <input type="text" id="q-c" placeholder="5">
+              </div>
+              <div class="form-group">
+                <label for="q-correct">Correct answer</label>
+                <select id="q-correct">
+                  <option value="0">A</option>
+                  <option value="1">B</option>
+                  <option value="2">C</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Memory options -->
+            <div id="opts-memory" class="hidden">
+              <div class="form-group">
+                <label for="m-pairs">Number of pairs (2–8)</label>
+                <input type="number" id="m-pairs" min="2" max="8" value="4">
+              </div>
+            </div>
+
+            <button type="submit" class="btn">Publish Game</button>
+          </form>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section id="schedules">
-    <div class="container">
-      <h2 class="section-title">Upcoming Schedules</h2>
-      <p class="section-sub">Club meetings and events. Admins can manage these below when logged in.</p>
-      <div class="schedule-list" id="public-schedules">
-        <p class="empty-state">No schedules posted yet.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Member Dashboard (posts) -->
-  <section class="dashboard" id="dashboard">
-    <div class="container">
-      <h2 class="section-title">Member Dashboard</h2>
-      <p class="section-sub">Post updates for the club. Admin posts appear with a special label.</p>
-
-      <div class="post-composer">
-        <h3>Create a Post</h3>
-        <textarea id="post-content" placeholder="What's on your mind?"></textarea>
-        <button type="button" class="btn btn-sm" onclick="createPost()">Post</button>
-      </div>
-
-      <div class="posts-feed" id="posts-feed">
-        <p class="empty-state">No posts yet. Be the first.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Admin Schedule Panel -->
-  <section class="admin-panel" id="admin-panel">
-    <div class="container">
-      <h2 class="section-title">Admin — Manage Schedules</h2>
-      <p class="section-sub">Create and remove club schedules.</p>
-
-      <form class="admin-form" id="schedule-form" onsubmit="addSchedule(event)">
-        <div class="form-group">
-          <label for="sched-title">Title</label>
-          <input type="text" id="sched-title" required placeholder="e.g. Weekly Meeting">
+  <!-- MY GAMES -->
+  <div id="view-my" class="hidden">
+    <section>
+      <div class="container">
+        <h2 class="section-title">My Games</h2>
+        <p class="section-sub">Games you created. You can delete them anytime.</p>
+        <div class="game-grid" id="my-games">
+          <p class="empty-state">You haven't created any games yet.</p>
         </div>
-        <div class="form-group">
-          <label for="sched-date">Date &amp; Time</label>
-          <input type="datetime-local" id="sched-date" required>
-        </div>
-        <div class="form-group">
-          <label for="sched-desc">Description</label>
-          <textarea id="sched-desc" placeholder="Optional details..."></textarea>
-        </div>
-        <button type="submit" class="btn">Add Schedule</button>
-      </form>
-
-      <div class="admin-schedules" id="admin-schedules"></div>
-    </div>
-  </section>
-
-  <section class="cta" id="join">
-    <h2>Apply for Membership</h2>
-    <p>Create an account to join the Club and access the member dashboard.</p>
-    <button type="button" class="btn" onclick="openModal('signup')">Sign Up</button>
-  </section>
+      </div>
+    </section>
+  </div>
 
   <footer>
-    <p>I Hate Gia Club &middot; Est. 2026</p>
-    <p style="margin-top: 0.5rem; font-size: 0.85rem;">This is a satirical website created for entertainment purposes.</p>
+    Minigame Club &middot; Make games. Play games. Have fun.
   </footer>
 
-  <!-- Login Modal -->
+  <!-- Auth modals -->
   <div class="modal-overlay" id="login-modal">
     <div class="modal">
       <button type="button" class="close-modal" onclick="closeModals()">&times;</button>
@@ -796,11 +655,10 @@
         </div>
         <button type="submit" class="btn" style="width:100%;">Log In</button>
       </form>
-      <p class="switch">Don't have an account? <a onclick="switchModal('signup')">Sign Up</a></p>
+      <p class="switch">No account? <a onclick="switchModal('signup')">Sign Up</a></p>
     </div>
   </div>
 
-  <!-- Signup Modal -->
   <div class="modal-overlay" id="signup-modal">
     <div class="modal">
       <button type="button" class="close-modal" onclick="closeModals()">&times;</button>
@@ -817,7 +675,16 @@
         </div>
         <button type="submit" class="btn" style="width:100%;">Create Account</button>
       </form>
-      <p class="switch">Already have an account? <a onclick="switchModal('login')">Log In</a></p>
+      <p class="switch">Have an account? <a onclick="switchModal('login')">Log In</a></p>
+    </div>
+  </div>
+
+  <!-- Play modal -->
+  <div class="modal-overlay" id="play-modal">
+    <div class="modal wide">
+      <button type="button" class="close-modal" onclick="closePlay()">&times;</button>
+      <h2 id="play-title">Game</h2>
+      <div class="play-area" id="play-area"></div>
     </div>
   </div>
 
@@ -825,66 +692,46 @@
     const ADMIN_EMAIL = 'jiho77777@jiho.com';
     const ADMIN_PASS = 'ihategia';
     const BASE_MEMBERS = 130421;
-    const COUNTER_KEY = 'ihategiaclub-members-v1';
+    const COUNTER_KEY = 'minigameclub-members-v1';
     const COUNTER_API = 'https://countapi.mileshilliard.com/api/v1';
 
-    // ---- Storage ----
+    const EMOJIS = ['🍎','🍌','🍇','🍊','🍋','🍉','🍓','🥝','🍑','🍒','🍍','🥥','🥑','🌽','🥕','🍄'];
+
+    // Storage
     function getUsers() {
-      try { return JSON.parse(localStorage.getItem('ihgc_users') || '{}'); }
-      catch { return {}; }
+      try { return JSON.parse(localStorage.getItem('mgc_users') || '{}'); } catch { return {}; }
     }
-    function saveUsers(users) {
-      localStorage.setItem('ihgc_users', JSON.stringify(users));
+    function saveUsers(u) { localStorage.setItem('mgc_users', JSON.stringify(u)); }
+
+    function getGames() {
+      try { return JSON.parse(localStorage.getItem('mgc_games') || '[]'); } catch { return []; }
     }
-    function getSchedules() {
-      try { return JSON.parse(localStorage.getItem('ihgc_schedules') || '[]'); }
-      catch { return []; }
-    }
-    function saveSchedules(list) {
-      localStorage.setItem('ihgc_schedules', JSON.stringify(list));
-    }
-    function getPosts() {
-      try { return JSON.parse(localStorage.getItem('ihgc_posts') || '[]'); }
-      catch { return []; }
-    }
-    function savePosts(list) {
-      localStorage.setItem('ihgc_posts', JSON.stringify(list));
-    }
+    function saveGames(g) { localStorage.setItem('mgc_games', JSON.stringify(g)); }
+
     function getCurrentUser() {
-      try { return JSON.parse(localStorage.getItem('ihgc_current') || 'null'); }
-      catch { return null; }
+      try { return JSON.parse(localStorage.getItem('mgc_current') || 'null'); } catch { return null; }
     }
-    function setCurrentUser(user) {
-      if (user) localStorage.setItem('ihgc_current', JSON.stringify(user));
-      else localStorage.removeItem('ihgc_current');
+    function setCurrentUser(u) {
+      if (u) localStorage.setItem('mgc_current', JSON.stringify(u));
+      else localStorage.removeItem('mgc_current');
     }
 
-    // Always keep admin account in the user store
     function ensureAdmin() {
       const users = getUsers();
-      users[ADMIN_EMAIL] = {
-        email: ADMIN_EMAIL,
-        password: ADMIN_PASS,
-        isAdmin: true
-      };
+      users[ADMIN_EMAIL] = { email: ADMIN_EMAIL, password: ADMIN_PASS, isAdmin: true };
       saveUsers(users);
     }
     ensureAdmin();
 
-    // ---- Global member counter (works across devices) ----
+    // Member counter (global)
     async function fetchMemberCount() {
       try {
         const res = await fetch(COUNTER_API + '/get/' + COUNTER_KEY);
         if (res.ok) {
-          const data = await res.json();
-          const extra = parseInt(data.value, 10) || 0;
-          return BASE_MEMBERS + extra;
+          const d = await res.json();
+          return BASE_MEMBERS + (parseInt(d.value, 10) || 0);
         }
-        // Key not found yet — treat as 0 extra
-        if (res.status === 404) return BASE_MEMBERS;
-      } catch (e) {
-        console.warn('Counter fetch failed', e);
-      }
+      } catch {}
       return BASE_MEMBERS;
     }
 
@@ -892,73 +739,69 @@
       try {
         const res = await fetch(COUNTER_API + '/hit/' + COUNTER_KEY);
         if (res.ok) {
-          const data = await res.json();
-          const extra = parseInt(data.value, 10) || 0;
-          return BASE_MEMBERS + extra;
+          const d = await res.json();
+          return BASE_MEMBERS + (parseInt(d.value, 10) || 0);
         }
-      } catch (e) {
-        console.warn('Counter hit failed', e);
-      }
+      } catch {}
       return null;
     }
 
-    function formatNumber(n) {
-      return n.toLocaleString('en-US');
+    function formatNum(n) { return n.toLocaleString('en-US'); }
+
+    async function updateStats() {
+      const games = getGames();
+      document.getElementById('stat-games').textContent = games.length;
+      document.getElementById('stat-plays').textContent = games.reduce((s, g) => s + (g.plays || 0), 0);
+      const members = await fetchMemberCount();
+      document.getElementById('stat-members').textContent = formatNum(members);
     }
 
-    async function renderMemberCount(animate) {
-      const el = document.getElementById('member-count');
-      const total = await fetchMemberCount();
-      el.textContent = formatNumber(total);
-      if (animate) {
-        el.classList.add('bump');
-        setTimeout(() => el.classList.remove('bump'), 350);
-      }
+    // Views
+    function showView(name) {
+      ['home', 'browse', 'create', 'my'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== name);
+      });
+      if (name === 'browse' || name === 'home') renderGameLists();
+      if (name === 'my') renderMyGames();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ---- Auth UI ----
+    function requireAuth(fn) {
+      if (!getCurrentUser()) { openModal('login'); return; }
+      fn();
+    }
+
+    // Auth UI
     function updateAuthUI() {
       const user = getCurrentUser();
       const navAuth = document.getElementById('nav-auth');
       const navUser = document.getElementById('nav-user');
-      const navDash = document.getElementById('nav-dashboard-link');
-      const dashboard = document.getElementById('dashboard');
-      const adminPanel = document.getElementById('admin-panel');
 
-      if (user && user.email) {
+      document.querySelectorAll('.logged-only').forEach(el => {
+        el.style.display = user ? '' : 'none';
+        el.classList.toggle('visible', !!user);
+      });
+
+      if (user) {
         navAuth.style.display = 'none';
         navUser.style.display = 'list-item';
-        navDash.style.display = 'list-item';
         document.getElementById('user-email').textContent = user.email;
-
-        const badge = document.getElementById('admin-badge');
-        const isAdmin = !!user.isAdmin;
-        badge.style.display = isAdmin ? 'inline' : 'none';
-        adminPanel.classList.toggle('visible', isAdmin);
-        dashboard.classList.add('visible');
+        document.getElementById('admin-badge').style.display = user.isAdmin ? 'inline' : 'none';
       } else {
         navAuth.style.display = 'list-item';
         navUser.style.display = 'none';
-        navDash.style.display = 'none';
-        adminPanel.classList.remove('visible');
-        dashboard.classList.remove('visible');
       }
 
-      renderSchedules();
-      renderPosts();
+      renderGameLists();
+      updateStats();
     }
 
     function openModal(type) {
       closeModals();
-      const modal = document.getElementById(type + '-modal');
-      if (modal) {
-        modal.classList.add('open');
-        const err = document.getElementById(type + '-error');
-        if (err) {
-          err.style.display = 'none';
-          err.textContent = '';
-        }
-      }
+      document.getElementById(type + '-modal').classList.add('open');
+      const err = document.getElementById(type + '-error');
+      if (err) { err.style.display = 'none'; err.textContent = ''; }
     }
 
     function closeModals() {
@@ -966,53 +809,40 @@
       document.getElementById('signup-modal').classList.remove('open');
     }
 
-    function switchModal(type) {
-      openModal(type);
-    }
+    function switchModal(t) { openModal(t); }
 
     function handleLogin(e) {
       e.preventDefault();
       ensureAdmin();
-
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
-      const errorEl = document.getElementById('login-error');
-
+      const err = document.getElementById('login-error');
       const users = getUsers();
       const user = users[email];
 
       if (!user || user.password !== password) {
-        errorEl.textContent = 'Invalid email or password.';
-        errorEl.style.display = 'block';
+        err.textContent = 'Invalid email or password.';
+        err.style.display = 'block';
         return;
       }
 
-      setCurrentUser({
-        email: user.email,
-        isAdmin: !!user.isAdmin
-      });
-
+      setCurrentUser({ email: user.email, isAdmin: !!user.isAdmin });
       closeModals();
       updateAuthUI();
-
-      // Scroll to dashboard so login feels successful
-      const dash = document.getElementById('dashboard');
-      if (dash) dash.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showView('browse');
     }
 
     async function handleSignup(e) {
       e.preventDefault();
       ensureAdmin();
-
       const email = document.getElementById('signup-email').value.trim().toLowerCase();
       const password = document.getElementById('signup-password').value;
-      const errorEl = document.getElementById('signup-error');
-
+      const err = document.getElementById('signup-error');
       const users = getUsers();
 
       if (users[email]) {
-        errorEl.textContent = 'An account with this email already exists. Try logging in.';
-        errorEl.style.display = 'block';
+        err.textContent = 'Account already exists. Try logging in.';
+        err.style.display = 'block';
         return;
       }
 
@@ -1020,186 +850,413 @@
       saveUsers(users);
       setCurrentUser({ email, isAdmin: false });
 
-      // Global member count +1 (visible on every device)
-      const newTotal = await hitMemberCount();
-      if (newTotal !== null) {
-        const el = document.getElementById('member-count');
-        el.textContent = formatNumber(newTotal);
-        el.classList.add('bump');
-        setTimeout(() => el.classList.remove('bump'), 350);
-      } else {
-        renderMemberCount(true);
+      const total = await hitMemberCount();
+      if (total !== null) {
+        document.getElementById('stat-members').textContent = formatNum(total);
       }
 
       closeModals();
       updateAuthUI();
-
-      const dash = document.getElementById('dashboard');
-      if (dash) dash.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showView('create');
     }
 
     function logout() {
       setCurrentUser(null);
       updateAuthUI();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showView('home');
     }
 
-    // ---- Posts ----
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
+    // Create form type switch
+    function onTypeChange() {
+      const t = document.getElementById('g-type').value;
+      ['clicker', 'reaction', 'quiz', 'memory'].forEach(x => {
+        document.getElementById('opts-' + x).classList.toggle('hidden', x !== t);
+      });
     }
 
-    function createPost() {
+    function publishGame(e) {
+      e.preventDefault();
       const user = getCurrentUser();
-      if (!user) {
-        openModal('login');
-        return;
+      if (!user) { openModal('login'); return; }
+
+      const title = document.getElementById('g-title').value.trim();
+      const desc = document.getElementById('g-desc').value.trim();
+      const type = document.getElementById('g-type').value;
+
+      let config = {};
+      if (type === 'clicker') {
+        config = {
+          seconds: parseInt(document.getElementById('c-seconds').value, 10) || 10,
+          label: document.getElementById('c-label').value.trim() || 'CLICK!'
+        };
+      } else if (type === 'quiz') {
+        const q = document.getElementById('q-question').value.trim();
+        const opts = [
+          document.getElementById('q-a').value.trim(),
+          document.getElementById('q-b').value.trim(),
+          document.getElementById('q-c').value.trim()
+        ];
+        if (!q || opts.some(o => !o)) {
+          alert('Please fill in the question and all options.');
+          return;
+        }
+        config = {
+          question: q,
+          options: opts,
+          correct: parseInt(document.getElementById('q-correct').value, 10)
+        };
+      } else if (type === 'memory') {
+        config = {
+          pairs: Math.min(8, Math.max(2, parseInt(document.getElementById('m-pairs').value, 10) || 4))
+        };
       }
 
-      const content = document.getElementById('post-content').value.trim();
-      if (!content) return;
-
-      const posts = getPosts();
-      posts.unshift({
-        id: Date.now().toString() + Math.random().toString(36).slice(2, 7),
+      const games = getGames();
+      games.unshift({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        title,
+        desc,
+        type,
+        config,
         author: user.email,
         isAdmin: !!user.isAdmin,
-        content: content,
+        plays: 0,
         createdAt: new Date().toISOString()
       });
-      savePosts(posts);
+      saveGames(games);
 
-      document.getElementById('post-content').value = '';
-      renderPosts();
+      // Reset form
+      document.getElementById('g-title').value = '';
+      document.getElementById('g-desc').value = '';
+
+      updateStats();
+      showView('my');
     }
 
-    function deletePost(id) {
+    function deleteGame(id) {
       const user = getCurrentUser();
       if (!user) return;
-
-      let posts = getPosts();
-      const post = posts.find(p => p.id === id);
-      if (!post) return;
-
-      // Author or admin can delete
-      if (post.author !== user.email && !user.isAdmin) return;
-
-      posts = posts.filter(p => p.id !== id);
-      savePosts(posts);
-      renderPosts();
+      let games = getGames();
+      const g = games.find(x => x.id === id);
+      if (!g) return;
+      if (g.author !== user.email && !user.isAdmin) return;
+      games = games.filter(x => x.id !== id);
+      saveGames(games);
+      renderGameLists();
+      renderMyGames();
+      updateStats();
     }
 
-    function renderPosts() {
-      const feed = document.getElementById('posts-feed');
-      const posts = getPosts();
+    function typeLabel(t) {
+      return ({ clicker: 'Clicker', reaction: 'Reaction', quiz: 'Quiz', memory: 'Memory' })[t] || t;
+    }
+
+    function escapeHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function gameCardHTML(g, showDelete) {
       const user = getCurrentUser();
-
-      if (posts.length === 0) {
-        feed.innerHTML = '<p class="empty-state">No posts yet. Be the first.</p>';
-        return;
-      }
-
-      feed.innerHTML = posts.map(p => {
-        const canDelete = user && (user.email === p.author || user.isAdmin);
-        const time = new Date(p.createdAt).toLocaleString(undefined, {
-          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-        });
-        return `
-          <div class="post-card ${p.isAdmin ? 'admin-post' : ''}">
-            <div class="post-meta">
-              <span class="author">${escapeHtml(p.author)}</span>
-              ${p.isAdmin ? '<span class="admin-tag">Admin</span>' : ''}
-              <span>· ${time}</span>
-            </div>
-            <div class="post-body">${escapeHtml(p.content)}</div>
-            ${canDelete ? `<div class="post-actions"><button type="button" class="delete-btn" onclick="deletePost('${p.id}')">Delete</button></div>` : ''}
+      const canDelete = showDelete && user && (user.email === g.author || user.isAdmin);
+      return `
+        <div class="game-card">
+          <div class="game-type">${typeLabel(g.type)}${g.isAdmin ? ' · Admin' : ''}</div>
+          <h3>${escapeHtml(g.title)}</h3>
+          <p>${escapeHtml(g.desc || 'No description.')}</p>
+          <div class="game-meta">
+            <span>${escapeHtml(g.author)}</span>
+            <span>${g.plays || 0} plays</span>
           </div>
-        `;
-      }).join('');
-    }
-
-    // ---- Schedules ----
-    function formatDate(iso) {
-      try {
-        return new Date(iso).toLocaleString(undefined, {
-          weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
-          hour: '2-digit', minute: '2-digit'
-        });
-      } catch {
-        return iso;
-      }
-    }
-
-    function renderSchedules() {
-      const list = getSchedules();
-      const publicEl = document.getElementById('public-schedules');
-      const adminEl = document.getElementById('admin-schedules');
-
-      if (list.length === 0) {
-        publicEl.innerHTML = '<p class="empty-state">No schedules posted yet.</p>';
-        if (adminEl) adminEl.innerHTML = '<p class="empty-state">No schedules yet. Add one above.</p>';
-        return;
-      }
-
-      list.sort((a, b) => new Date(a.date) - new Date(b.date));
-
-      publicEl.innerHTML = list.map(s => `
-        <div class="schedule-item">
-          <div>
-            <h4>${escapeHtml(s.title)}</h4>
-            <p>${escapeHtml(s.desc || '')}</p>
+          <div class="game-actions">
+            <button type="button" class="btn btn-sm" onclick="playGame('${g.id}')">Play</button>
+            ${canDelete ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteGame('${g.id}')">Delete</button>` : ''}
           </div>
-          <div class="schedule-date">${formatDate(s.date)}</div>
         </div>
-      `).join('');
+      `;
+    }
 
-      if (adminEl) {
-        adminEl.innerHTML = list.map(s => `
-          <div class="schedule-item">
-            <div>
-              <h4>${escapeHtml(s.title)}</h4>
-              <p>${escapeHtml(s.desc || '')}</p>
-              <p class="schedule-date" style="margin-top:0.35rem;">${formatDate(s.date)}</p>
-            </div>
-            <button type="button" class="delete-btn" onclick="deleteSchedule('${s.id}')">Delete</button>
-          </div>
-        `).join('');
+    function renderGameLists() {
+      const games = getGames();
+      const featured = document.getElementById('featured-games');
+      const all = document.getElementById('all-games');
+
+      if (games.length === 0) {
+        featured.innerHTML = '<p class="empty-state">No games yet. Be the first to create one!</p>';
+        all.innerHTML = '<p class="empty-state">No games yet.</p>';
+        return;
       }
+
+      featured.innerHTML = games.slice(0, 6).map(g => gameCardHTML(g, false)).join('');
+      all.innerHTML = games.map(g => gameCardHTML(g, true)).join('');
     }
 
-    function addSchedule(e) {
-      e.preventDefault();
-      const title = document.getElementById('sched-title').value.trim();
-      const date = document.getElementById('sched-date').value;
-      const desc = document.getElementById('sched-desc').value.trim();
-
-      const list = getSchedules();
-      list.push({ id: Date.now().toString(), title, date, desc });
-      saveSchedules(list);
-
-      document.getElementById('schedule-form').reset();
-      renderSchedules();
+    function renderMyGames() {
+      const user = getCurrentUser();
+      const el = document.getElementById('my-games');
+      if (!user) {
+        el.innerHTML = '<p class="empty-state">Log in to see your games.</p>';
+        return;
+      }
+      const mine = getGames().filter(g => g.author === user.email);
+      if (mine.length === 0) {
+        el.innerHTML = '<p class="empty-state">You haven\'t created any games yet.</p>';
+        return;
+      }
+      el.innerHTML = mine.map(g => gameCardHTML(g, true)).join('');
     }
 
-    function deleteSchedule(id) {
-      let list = getSchedules();
-      list = list.filter(s => s.id !== id);
-      saveSchedules(list);
-      renderSchedules();
+    // ---- PLAY ENGINES ----
+    let playState = null;
+
+    function playGame(id) {
+      const games = getGames();
+      const g = games.find(x => x.id === id);
+      if (!g) return;
+
+      // Increment plays
+      g.plays = (g.plays || 0) + 1;
+      saveGames(games);
+      updateStats();
+      renderGameLists();
+
+      document.getElementById('play-title').textContent = g.title;
+      const area = document.getElementById('play-area');
+      area.innerHTML = '';
+
+      document.getElementById('play-modal').classList.add('open');
+
+      if (g.type === 'clicker') startClicker(g, area);
+      else if (g.type === 'reaction') startReaction(g, area);
+      else if (g.type === 'quiz') startQuiz(g, area);
+      else if (g.type === 'memory') startMemory(g, area);
     }
 
-    // Modal overlay click to close
+    function closePlay() {
+      document.getElementById('play-modal').classList.remove('open');
+      if (playState && playState.timer) clearInterval(playState.timer);
+      if (playState && playState.timeout) clearTimeout(playState.timeout);
+      playState = null;
+    }
+
+    function startClicker(g, area) {
+      const secs = g.config.seconds || 10;
+      const label = g.config.label || 'CLICK!';
+      let score = 0;
+      let left = secs;
+      let running = false;
+
+      area.innerHTML = `
+        <p class="play-msg">Click as many times as you can in ${secs}s!</p>
+        <div class="play-score" id="p-score">0</div>
+        <div class="play-msg" id="p-time">Time: ${left}s</div>
+        <div class="click-target" id="p-btn">${escapeHtml(label)}</div>
+        <button type="button" class="btn btn-sm" id="p-start">Start</button>
+      `;
+
+      const btn = document.getElementById('p-btn');
+      const startBtn = document.getElementById('p-start');
+
+      startBtn.onclick = () => {
+        if (running) return;
+        running = true;
+        startBtn.style.display = 'none';
+        score = 0;
+        left = secs;
+        document.getElementById('p-score').textContent = '0';
+
+        playState = {
+          timer: setInterval(() => {
+            left--;
+            document.getElementById('p-time').textContent = 'Time: ' + left + 's';
+            if (left <= 0) {
+              clearInterval(playState.timer);
+              running = false;
+              btn.style.pointerEvents = 'none';
+              document.getElementById('p-time').textContent = 'Done! Final score: ' + score;
+              startBtn.style.display = '';
+              startBtn.textContent = 'Play Again';
+              btn.style.pointerEvents = '';
+            }
+          }, 1000)
+        };
+      };
+
+      btn.onclick = () => {
+        if (!running) return;
+        score++;
+        document.getElementById('p-score').textContent = score;
+      };
+    }
+
+    function startReaction(g, area) {
+      area.innerHTML = `
+        <p class="play-msg">Wait for green, then click as fast as you can.</p>
+        <div class="play-score" id="p-score">—</div>
+        <div class="click-target wait" id="p-btn">Wait...</div>
+        <button type="button" class="btn btn-sm" id="p-start">Start</button>
+      `;
+
+      const btn = document.getElementById('p-btn');
+      const startBtn = document.getElementById('p-start');
+      let phase = 'idle'; // idle | wait | ready | done
+      let startTime = 0;
+
+      startBtn.onclick = () => {
+        if (playState && playState.timeout) clearTimeout(playState.timeout);
+        phase = 'wait';
+        btn.className = 'click-target wait';
+        btn.textContent = 'Wait...';
+        document.getElementById('p-score').textContent = '—';
+        startBtn.style.display = 'none';
+
+        const delay = 1500 + Math.random() * 3000;
+        playState = {
+          timeout: setTimeout(() => {
+            phase = 'ready';
+            startTime = performance.now();
+            btn.className = 'click-target ready';
+            btn.textContent = 'NOW!';
+          }, delay)
+        };
+      };
+
+      btn.onclick = () => {
+        if (phase === 'wait') {
+          // Too early
+          if (playState && playState.timeout) clearTimeout(playState.timeout);
+          phase = 'done';
+          btn.className = 'click-target wait';
+          btn.textContent = 'Too early!';
+          document.getElementById('p-score').textContent = 'Fail';
+          startBtn.style.display = '';
+          startBtn.textContent = 'Try Again';
+        } else if (phase === 'ready') {
+          const ms = Math.round(performance.now() - startTime);
+          phase = 'done';
+          document.getElementById('p-score').textContent = ms + ' ms';
+          btn.textContent = 'Nice!';
+          startBtn.style.display = '';
+          startBtn.textContent = 'Try Again';
+        }
+      };
+    }
+
+    function startQuiz(g, area) {
+      const cfg = g.config;
+      area.innerHTML = `
+        <p class="play-msg" style="font-weight:600;color:#e8eaed;font-size:1.05rem;">${escapeHtml(cfg.question)}</p>
+        <div id="quiz-opts"></div>
+        <p class="play-msg" id="quiz-result" style="display:none;"></p>
+        <button type="button" class="btn btn-sm hidden" id="quiz-again">Play Again</button>
+      `;
+
+      const optsEl = document.getElementById('quiz-opts');
+      cfg.options.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-option';
+        b.textContent = opt;
+        b.onclick = () => {
+          const all = optsEl.querySelectorAll('.quiz-option');
+          all.forEach((el, j) => {
+            el.disabled = true;
+            if (j === cfg.correct) el.classList.add('correct');
+            else if (j === i) el.classList.add('wrong');
+          });
+          const res = document.getElementById('quiz-result');
+          res.style.display = 'block';
+          res.textContent = i === cfg.correct ? 'Correct!' : 'Wrong — the answer was "' + cfg.options[cfg.correct] + '".';
+          document.getElementById('quiz-again').classList.remove('hidden');
+        };
+        optsEl.appendChild(b);
+      });
+
+      document.getElementById('quiz-again').onclick = () => startQuiz(g, area);
+    }
+
+    function startMemory(g, area) {
+      const pairs = g.config.pairs || 4;
+      const symbols = EMOJIS.slice(0, pairs);
+      let cards = [...symbols, ...symbols];
+      // shuffle
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+
+      let flipped = [];
+      let matched = 0;
+      let lock = false;
+      let moves = 0;
+
+      area.innerHTML = `
+        <p class="play-msg">Find all the pairs. Moves: <strong id="m-moves">0</strong></p>
+        <div class="memory-grid" id="m-grid"></div>
+        <p class="play-msg" id="m-win" style="display:none;color:#2ecc71;font-weight:600;">You won!</p>
+        <button type="button" class="btn btn-sm hidden" id="m-again">Play Again</button>
+      `;
+
+      const grid = document.getElementById('m-grid');
+      cards.forEach((sym, idx) => {
+        const c = document.createElement('div');
+        c.className = 'memory-card';
+        c.dataset.idx = idx;
+        c.dataset.sym = sym;
+        c.textContent = '';
+        c.onclick = () => {
+          if (lock || c.classList.contains('flipped') || c.classList.contains('matched')) return;
+          c.classList.add('flipped');
+          c.textContent = sym;
+          flipped.push(c);
+
+          if (flipped.length === 2) {
+            moves++;
+            document.getElementById('m-moves').textContent = moves;
+            lock = true;
+            const [a, b] = flipped;
+            if (a.dataset.sym === b.dataset.sym) {
+              a.classList.add('matched');
+              b.classList.add('matched');
+              matched += 2;
+              flipped = [];
+              lock = false;
+              if (matched === cards.length) {
+                document.getElementById('m-win').style.display = 'block';
+                document.getElementById('m-again').classList.remove('hidden');
+              }
+            } else {
+              setTimeout(() => {
+                a.classList.remove('flipped');
+                b.classList.remove('flipped');
+                a.textContent = '';
+                b.textContent = '';
+                flipped = [];
+                lock = false;
+              }, 700);
+            }
+          }
+        };
+        grid.appendChild(c);
+      });
+
+      document.getElementById('m-again').onclick = () => startMemory(g, area);
+    }
+
+    // Modal overlay close
     document.querySelectorAll('.modal-overlay').forEach(el => {
-      el.addEventListener('click', (e) => {
-        if (e.target === el) closeModals();
+      el.addEventListener('click', e => {
+        if (e.target === el) {
+          if (el.id === 'play-modal') closePlay();
+          else closeModals();
+        }
       });
     });
 
     // Init
     updateAuthUI();
-    renderMemberCount(false);
+    showView('home');
   </script>
 </body>
 </html>

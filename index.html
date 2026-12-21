@@ -144,17 +144,6 @@
 
     .btn-outline:hover { border-color: #fff; color: #fff; }
 
-    .btn-sm {
-      padding: 0.5rem 1.1rem;
-      font-size: 0.85rem;
-    }
-
-    .btn-secondary {
-      background: #333;
-    }
-
-    .btn-secondary:hover { background: #444; }
-
     section { padding: 4.5rem 2rem; }
 
     .container { max-width: 1100px; margin: 0 auto; }
@@ -169,6 +158,49 @@
       color: #666;
       margin-bottom: 2.5rem;
       max-width: 560px;
+    }
+
+    /* Members counter */
+    .members-section {
+      background: #1c1c1c;
+      color: #f7f5f2;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .members-section .section-title {
+      color: #f7f5f2;
+      margin-bottom: 0.5rem;
+    }
+
+    .members-section .section-sub {
+      color: #999;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 1.75rem;
+    }
+
+    .member-count {
+      font-size: clamp(3rem, 10vw, 5rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.25s ease;
+    }
+
+    .member-count.bump {
+      transform: scale(1.06);
+      color: #c44;
+    }
+
+    .member-label {
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+      color: #888;
+      margin-top: 0.5rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     /* About */
@@ -283,7 +315,7 @@
       color: #555;
     }
 
-    /* Schedules (public view) */
+    /* Schedules */
     .schedule-list {
       display: grid;
       gap: 1rem;
@@ -322,7 +354,7 @@
       font-style: italic;
     }
 
-    /* CTA / Join */
+    /* CTA */
     .cta {
       background: #1c1c1c;
       color: #f7f5f2;
@@ -474,6 +506,7 @@
       <nav>
         <ul>
           <li class="nav-links"><a href="#about">About</a></li>
+          <li class="nav-links"><a href="#members">Members</a></li>
           <li class="nav-links"><a href="#membership">Membership</a></li>
           <li class="nav-links"><a href="#rules">Rules</a></li>
           <li class="nav-links"><a href="#schedules">Schedules</a></li>
@@ -503,6 +536,16 @@
         <a href="#join" class="btn">Apply for Membership</a>
         <a href="#about" class="btn btn-outline">Learn More</a>
       </div>
+    </div>
+  </section>
+
+  <!-- Current Members -->
+  <section class="members-section" id="members">
+    <div class="container">
+      <h2 class="section-title">Current Members</h2>
+      <p class="section-sub">The official membership count of the I Hate Gia Club.</p>
+      <div class="member-count" id="member-count">130,421</div>
+      <div class="member-label">Members worldwide</div>
     </div>
   </section>
 
@@ -597,7 +640,6 @@
     </div>
   </section>
 
-  <!-- Admin Panel (only visible when logged in as admin) -->
   <section class="admin-panel" id="admin-panel">
     <div class="container">
       <h2 class="section-title">Admin — Manage Schedules</h2>
@@ -677,9 +719,9 @@
   </div>
 
   <script>
-    // ---- Storage helpers ----
     const ADMIN_EMAIL = 'jiho77777@jiho.com';
     const ADMIN_PASS = 'ihategia';
+    const BASE_MEMBER_COUNT = 130421;
 
     function getUsers() {
       return JSON.parse(localStorage.getItem('ihgc_users') || '{}');
@@ -706,14 +748,43 @@
       else localStorage.removeItem('ihgc_current');
     }
 
-    // Ensure admin account always exists
+    function getExtraMembers() {
+      return parseInt(localStorage.getItem('ihgc_extra_members') || '0', 10);
+    }
+
+    function setExtraMembers(n) {
+      localStorage.setItem('ihgc_extra_members', String(n));
+    }
+
+    function getMemberCount() {
+      return BASE_MEMBER_COUNT + getExtraMembers();
+    }
+
+    function formatNumber(n) {
+      return n.toLocaleString('en-US');
+    }
+
+    function renderMemberCount(animate) {
+      const el = document.getElementById('member-count');
+      el.textContent = formatNumber(getMemberCount());
+      if (animate) {
+        el.classList.add('bump');
+        setTimeout(() => el.classList.remove('bump'), 300);
+      }
+    }
+
+    function incrementMemberCount() {
+      setExtraMembers(getExtraMembers() + 1);
+      renderMemberCount(true);
+    }
+
+    // Seed admin
     (function seedAdmin() {
       const users = getUsers();
       users[ADMIN_EMAIL] = { email: ADMIN_EMAIL, password: ADMIN_PASS, isAdmin: true };
       saveUsers(users);
     })();
 
-    // ---- Auth UI ----
     function updateAuthUI() {
       const user = getCurrentUser();
       const navAuth = document.getElementById('nav-auth');
@@ -739,6 +810,7 @@
       }
 
       renderSchedules();
+      renderMemberCount(false);
     }
 
     function openModal(type) {
@@ -793,6 +865,10 @@
       users[email] = { email, password, isAdmin: false };
       saveUsers(users);
       setCurrentUser({ email, isAdmin: false });
+
+      // New member joined — bump the counter
+      incrementMemberCount();
+
       closeModals();
       updateAuthUI();
     }
@@ -802,7 +878,6 @@
       updateAuthUI();
     }
 
-    // ---- Schedules ----
     function formatDate(iso) {
       try {
         const d = new Date(iso);
@@ -826,7 +901,6 @@
         return;
       }
 
-      // Sort by date ascending
       list.sort((a, b) => new Date(a.date) - new Date(b.date));
 
       publicEl.innerHTML = list.map(s => `
@@ -866,12 +940,7 @@
       const desc = document.getElementById('sched-desc').value.trim();
 
       const list = getSchedules();
-      list.push({
-        id: Date.now().toString(),
-        title,
-        date,
-        desc
-      });
+      list.push({ id: Date.now().toString(), title, date, desc });
       saveSchedules(list);
 
       document.getElementById('schedule-form').reset();
@@ -885,14 +954,12 @@
       renderSchedules();
     }
 
-    // Close modal on overlay click
     document.querySelectorAll('.modal-overlay').forEach(el => {
       el.addEventListener('click', (e) => {
         if (e.target === el) closeModals();
       });
     });
 
-    // Init
     updateAuthUI();
   </script>
 </body>

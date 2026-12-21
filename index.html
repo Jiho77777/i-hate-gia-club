@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I HATE GIA CLUB</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0a0a0a;
+      color: #f0f0f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(ellipse at center, #1a0000 0%, #0a0a0a 70%);
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 0, 0, 0.03) 2px,
+        rgba(255, 0, 0, 0.03) 4px
+      );
+      pointer-events: none;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 10vw, 6rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: #ff2a2a;
+      text-shadow: 0 0 40px rgba(255, 42, 42, 0.5), 0 0 80px rgba(255, 42, 42, 0.2);
+      margin-bottom: 1rem;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.02); }
+    }
+    .subtitle {
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: #aaa;
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+      line-height: 1.5;
+    }
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #0a0a0a;
+      background: #ff2a2a;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 30px rgba(255, 42, 42, 0.4);
+    }
+    .btn:hover {
+      background: #ff4444;
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(255, 42, 42, 0.6);
+    }
+    .section {
+      padding: 5rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .section h2 {
+      font-size: 2rem;
+      color: #ff2a2a;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .reasons {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .reason {
+      background: #141414;
+      border-left: 4px solid #ff2a2a;
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .reason h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+      color: #fff;
+    }
+    .reason p {
+      color: #999;
+      line-height: 1.5;
+    }
+    .member-count {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #ff2a2a;
+      margin: 1rem 0;
+    }
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: #555;
+      font-size: 0.9rem;
+      border-top: 1px solid #222;
+    }
+    .badge {
+      display: inline-block;
+      background: #222;
+      color: #ff2a2a;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="badge">Est. 2026 · Membership Free</div>
+    <h1>I HATE<br>GIA CLUB</h1>
+    <p class="subtitle">The official (and only) club for people who have had enough of Gia. No explanations required. Just vibes.</p>
+    <a href="#join" class="btn" id="joinBtn">Join the Club</a>
+  </div>
+
+  <section class="section">
+    <h2>Why We Exist</h2>
+    <div class="reasons">
+      <div class="reason">
+        <h3>1. Pure Principles</h3>
+        <p>Some feelings need no justification. We provide a safe space for the pure, unfiltered energy of "I hate Gia."</p>
+      </div>
+      <div class="reason">
+        <h3>2. Community</h3>
+        <p>You are not alone. Thousands (okay, maybe dozens) share your exact sentiment. Solidarity is powerful.</p>
+      </div>
+      <div class="reason">
+        <h3>3. Zero Tolerance for Gia</h3>
+        <p>Our bylaws are simple: no Gia apologists. No "but maybe..." Just pure, concentrated opposition.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="join" style="text-align: center;">
+    <h2>Membership</h2>
+    <p style="color: #999; margin-bottom: 1rem;">Current official members</p>
+    <div class="member-count" id="count">1</div>
+    <p style="color: #666; margin-bottom: 2rem;">(You, once you click the button)</p>
+    <button class="btn" onclick="joinClub()">I Hate Gia Too</button>
+    <p id="thanks" style="margin-top: 1.5rem; color: #ff2a2a; display: none; font-weight: 600;">Welcome to the club. You are now one of us.</p>
+  </section>
+
+  <footer>
+    <p>I HATE GIA CLUB &copy; 2026</p>
+    <p style="margin-top: 0.5rem;">This is a joke website. Please don't actually hate anyone.</p>
+  </footer>
+
+  <script>
+    let joined = false;
+    function joinClub() {
+      if (joined) return;
+      joined = true;
+      const countEl = document.getElementById('count');
+      countEl.textContent = '2';
+      document.getElementById('thanks').style.display = 'block';
+      document.getElementById('joinBtn').textContent = 'You\'re In';
+      document.getElementById('joinBtn').style.background = '#333';
+      document.getElementById('joinBtn').style.color = '#ff2a2a';
+      document.getElementById('joinBtn').style.boxShadow = 'none';
+    }
+  </script>
+</body>
+</html>

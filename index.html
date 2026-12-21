@@ -3,197 +3,481 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>I HATE GIA CLUB</title>
+  <title>I Hate Gia Club</title>
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
+
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #0a0a0a;
-      color: #f0f0f0;
-      min-height: 100vh;
-      overflow-x: hidden;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f7f5f2;
+      color: #1a1a1a;
+      line-height: 1.6;
     }
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-      background: radial-gradient(ellipse at center, #1a0000 0%, #0a0a0a 70%);
-      position: relative;
+
+    /* Header / Nav */
+    header {
+      background: #1c1c1c;
+      color: #f7f5f2;
+      padding: 1.25rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid #8b1a1a;
     }
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(255, 0, 0, 0.03) 2px,
-        rgba(255, 0, 0, 0.03) 4px
-      );
-      pointer-events: none;
-    }
-    h1 {
-      font-size: clamp(2.5rem, 10vw, 6rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-      text-transform: uppercase;
-      color: #ff2a2a;
-      text-shadow: 0 0 40px rgba(255, 42, 42, 0.5), 0 0 80px rgba(255, 42, 42, 0.2);
-      margin-bottom: 1rem;
-      animation: pulse 2.5s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.9; transform: scale(1.02); }
-    }
-    .subtitle {
-      font-size: clamp(1rem, 3vw, 1.5rem);
-      color: #aaa;
-      max-width: 600px;
-      margin-bottom: 2.5rem;
-      line-height: 1.5;
-    }
-    .btn {
-      display: inline-block;
-      padding: 1rem 2.5rem;
-      font-size: 1.1rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #0a0a0a;
-      background: #ff2a2a;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      box-shadow: 0 0 30px rgba(255, 42, 42, 0.4);
-    }
-    .btn:hover {
-      background: #ff4444;
-      transform: translateY(-2px);
-      box-shadow: 0 0 50px rgba(255, 42, 42, 0.6);
-    }
-    .section {
-      padding: 5rem 2rem;
-      max-width: 900px;
+
+    .nav-inner {
+      max-width: 1100px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
     }
-    .section h2 {
-      font-size: 2rem;
-      color: #ff2a2a;
-      margin-bottom: 1.5rem;
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      color: #f7f5f2;
+      text-decoration: none;
     }
-    .reasons {
-      display: grid;
-      gap: 1.25rem;
+
+    .logo span {
+      color: #c44;
     }
-    .reason {
-      background: #141414;
-      border-left: 4px solid #ff2a2a;
-      padding: 1.25rem 1.5rem;
-      border-radius: 0 8px 8px 0;
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
     }
-    .reason h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.4rem;
+
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
       color: #fff;
     }
-    .reason p {
-      color: #999;
-      line-height: 1.5;
-    }
-    .member-count {
-      font-size: 3rem;
-      font-weight: 800;
-      color: #ff2a2a;
-      margin: 1rem 0;
-    }
-    footer {
+
+    /* Hero */
+    .hero {
+      background: #1c1c1c;
+      color: #f7f5f2;
+      padding: 5.5rem 2rem 4.5rem;
       text-align: center;
-      padding: 3rem 2rem;
-      color: #555;
-      font-size: 0.9rem;
-      border-top: 1px solid #222;
     }
-    .badge {
-      display: inline-block;
-      background: #222;
-      color: #ff2a2a;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      margin-bottom: 1.5rem;
+
+    .hero-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero .eyebrow {
+      font-family: system-ui, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
+      color: #999;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #bbb;
+      max-width: 520px;
+      margin: 0 auto 2.25rem;
+      font-family: system-ui, sans-serif;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #8b1a1a;
+      color: #fff;
+      padding: 0.85rem 2rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #a02222;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #ccc;
+      color: #f7f5f2;
+      margin-left: 0.75rem;
+    }
+
+    .btn-outline:hover {
+      border-color: #fff;
+      color: #fff;
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      margin-bottom: 0.5rem;
+      color: #1a1a1a;
+    }
+
+    .section-sub {
+      font-family: system-ui, sans-serif;
+      color: #666;
+      margin-bottom: 2.5rem;
+      max-width: 560px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+
+    .about-text p {
+      margin-bottom: 1.1rem;
+      color: #333;
+      font-size: 1.05rem;
+    }
+
+    .about-box {
+      background: #fff;
+      border: 1px solid #e5e0d8;
+      padding: 2rem;
+    }
+
+    .about-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      color: #8b1a1a;
+    }
+
+    .about-box ul {
+      list-style: none;
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .about-box li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .about-box li:last-child {
+      border-bottom: none;
+    }
+
+    /* Membership */
+    .membership {
+      background: #fff;
+      border-top: 1px solid #e5e0d8;
+      border-bottom: 1px solid #e5e0d8;
+    }
+
+    .membership-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .membership-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #f7f5f2;
+      border: 1px solid #e5e0d8;
+      padding: 2rem 1.75rem;
+      text-align: center;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1.5rem;
+    }
+
+    .card .price {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #8b1a1a;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Rules */
+    .rules-list {
+      max-width: 700px;
+    }
+
+    .rule {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .rule-num {
+      font-family: system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #8b1a1a;
+      min-width: 2rem;
+    }
+
+    .rule h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .rule p {
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* Join CTA */
+    .cta {
+      background: #1c1c1c;
+      color: #f7f5f2;
+      text-align: center;
+      padding: 4.5rem 2rem;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta p {
+      font-family: system-ui, sans-serif;
+      color: #aaa;
+      margin-bottom: 2rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #thanks {
+      display: none;
+      margin-top: 1.5rem;
+      font-family: system-ui, sans-serif;
+      color: #c44;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: #141414;
+      color: #888;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #bbb;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #fff;
     }
   </style>
 </head>
 <body>
-  <div class="hero">
-    <div class="badge">Est. 2026 · Membership Free</div>
-    <h1>I HATE<br>GIA CLUB</h1>
-    <p class="subtitle">The official (and only) club for people who have had enough of Gia. No explanations required. Just vibes.</p>
-    <a href="#join" class="btn" id="joinBtn">Join the Club</a>
-  </div>
 
-  <section class="section">
-    <h2>Why We Exist</h2>
-    <div class="reasons">
-      <div class="reason">
-        <h3>1. Pure Principles</h3>
-        <p>Some feelings need no justification. We provide a safe space for the pure, unfiltered energy of "I hate Gia."</p>
-      </div>
-      <div class="reason">
-        <h3>2. Community</h3>
-        <p>You are not alone. Thousands (okay, maybe dozens) share your exact sentiment. Solidarity is powerful.</p>
-      </div>
-      <div class="reason">
-        <h3>3. Zero Tolerance for Gia</h3>
-        <p>Our bylaws are simple: no Gia apologists. No "but maybe..." Just pure, concentrated opposition.</p>
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="logo">I Hate <span>Gia</span> Club</a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#rules">Rules</a></li>
+          <li><a href="#join">Join</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Established 2026</p>
+      <h1>I Hate Gia Club</h1>
+      <p>A private association for those who share a clear and unwavering position regarding Gia.</p>
+      <div>
+        <a href="#join" class="btn">Apply for Membership</a>
+        <a href="#about" class="btn btn-outline">Learn More</a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="join" style="text-align: center;">
-    <h2>Membership</h2>
-    <p style="color: #999; margin-bottom: 1rem;">Current official members</p>
-    <div class="member-count" id="count">1</div>
-    <p style="color: #666; margin-bottom: 2rem;">(You, once you click the button)</p>
-    <button class="btn" onclick="joinClub()">I Hate Gia Too</button>
-    <p id="thanks" style="margin-top: 1.5rem; color: #ff2a2a; display: none; font-weight: 600;">Welcome to the club. You are now one of us.</p>
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About the Club</h2>
+      <p class="section-sub">Founded as a space for open discussion and mutual recognition among like-minded individuals.</p>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>The I Hate Gia Club was formed to provide a structured environment for members who hold a consistent and well-considered view of Gia.</p>
+          <p>We are not a protest group. We are a private club focused on fellowship, shared principles, and the quiet satisfaction of knowing one is not alone in one’s convictions.</p>
+          <p>Membership is open to adults who agree with the Club’s purpose and agree to abide by its rules.</p>
+        </div>
+        <div class="about-box">
+          <h3>At a Glance</h3>
+          <ul>
+            <li>Founded: 2026</li>
+            <li>Type: Private social club</li>
+            <li>Membership: Open application</li>
+            <li>Dues: None (voluntary contributions welcome)</li>
+            <li>Meetings: Informal, as announced</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="membership" id="membership">
+    <div class="container">
+      <h2 class="section-title">Membership</h2>
+      <p class="section-sub">Three simple tiers. All members enjoy the same core privileges.</p>
+
+      <div class="membership-grid">
+        <div class="card">
+          <h3>Standard</h3>
+          <div class="price">Free</div>
+          <p>Full membership with access to all club communications and events.</p>
+          <a href="#join" class="btn">Join</a>
+        </div>
+        <div class="card">
+          <h3>Supporting</h3>
+          <div class="price">$5 / yr</div>
+          <p>Helps cover basic costs. Includes a digital membership card.</p>
+          <a href="#join" class="btn">Join</a>
+        </div>
+        <div class="card">
+          <h3>Patron</h3>
+          <div class="price">$25 / yr</div>
+          <p>For those who wish to further the Club’s quiet mission.</p>
+          <a href="#join" class="btn">Join</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="container">
+      <h2 class="section-title">Club Rules</h2>
+      <p class="section-sub">A short set of guidelines to keep the Club functioning as intended.</p>
+
+      <div class="rules-list">
+        <div class="rule">
+          <div class="rule-num">01</div>
+          <div>
+            <h4>Shared Position</h4>
+            <p>Members must hold, and continue to hold, the view that forms the basis of the Club.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">02</div>
+          <div>
+            <h4>Civility</h4>
+            <p>Disagreement with outsiders is expected. Discourtesy toward fellow members is not.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">03</div>
+          <div>
+            <h4>Privacy</h4>
+            <p>Membership lists and internal discussions are private. Do not share them outside the Club.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">04</div>
+          <div>
+            <h4>No Advocacy of Harm</h4>
+            <p>The Club exists for expression and association only. Any call for violence or illegal activity results in immediate removal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="join">
+    <h2>Apply for Membership</h2>
+    <p>Click below to record your interest. There is no formal interview process at this time.</p>
+    <button class="btn" onclick="joinClub()" id="joinBtn">Submit Application</button>
+    <p id="thanks">Thank you. Your application has been recorded. Welcome to the Club.</p>
   </section>
 
   <footer>
-    <p>I HATE GIA CLUB &copy; 2026</p>
-    <p style="margin-top: 0.5rem;">This is a joke website. Please don't actually hate anyone.</p>
+    <p>I Hate Gia Club &middot; Est. 2026</p>
+    <p style="margin-top: 0.5rem; font-size: 0.85rem;">This is a satirical website created for entertainment purposes.</p>
   </footer>
 
   <script>
-    let joined = false;
     function joinClub() {
-      if (joined) return;
-      joined = true;
-      const countEl = document.getElementById('count');
-      countEl.textContent = '2';
-      document.getElementById('thanks').style.display = 'block';
-      document.getElementById('joinBtn').textContent = 'You\'re In';
-      document.getElementById('joinBtn').style.background = '#333';
-      document.getElementById('joinBtn').style.color = '#ff2a2a';
-      document.getElementById('joinBtn').style.boxShadow = 'none';
+      const btn = document.getElementById('joinBtn');
+      const thanks = document.getElementById('thanks');
+      btn.textContent = 'Application Received';
+      btn.style.background = '#444';
+      btn.disabled = true;
+      thanks.style.display = 'block';
     }
   </script>
 </body>

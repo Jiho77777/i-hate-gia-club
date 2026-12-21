@@ -1,22 +1,23 @@
-# I HATE GIA CLUB
+# I Hate Gia Club
 
-The official website of the **I HATE GIA CLUB**.
+Official website of the **I Hate Gia Club** — a private social club.
 
 ## Live Site
 
-Once GitHub Pages is enabled, the site will be available at:
+Enable GitHub Pages to view the site:
 
+1. Go to **Settings → Pages**
+2. Source: **Deploy from a branch**
+3. Branch: `main` / folder: `/ (root)`
+4. Save
+
+Site URL will be:  
 **https://jiho77777.github.io/i-hate-gia-club/**
 
-### How to enable GitHub Pages
-1. Go to the repository **Settings**
-2. Click **Pages** in the left sidebar
-3. Under "Source", select **Deploy from a branch**
-4. Choose branch `main` and folder `/ (root)`
-5. Click **Save**
+## Design Notes
 
-The site should be live within a minute or two.
-
-## About
-
-A simple, satirical one-page website. Pure vibes. No backend required.
+Clean, traditional club aesthetic:
+- Serif headings, restrained color palette
+- Dark header and footer, light content areas
+- Structured sections: About, Membership, Rules, Join
+- No neon or glowing effects
